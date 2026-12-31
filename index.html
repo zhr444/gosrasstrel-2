@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Госрасстрел — сатирическая запись (мем)</title>
+<style>
+:root{
+  --glass-bg:rgba(255,255,255,.55);
+  --glass-border:rgba(255,255,255,.75);
+  --glass-hi:rgba(255,255,255,.95);
+  --glass-lo:rgba(255,255,255,.15);
+  --glass-blur:44px;
+  --glass-sat:220%;
+  --glass-shadow:
+    0 12px 40px rgba(15,23,42,.14),
+    0 2px 8px rgba(15,23,42,.06),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(255,255,255,.25),
+    inset 0 0 40px rgba(255,255,255,.10);
+  --glass-shadow-hover:
+    0 18px 52px rgba(15,23,42,.18),
+    0 4px 12px rgba(15,23,42,.08),
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(255,255,255,.30),
+    inset 0 0 60px rgba(255,255,255,.16);
+  --text:#0f172a; --muted:#64748b;
+  --accent:#0A84FF; --accent-dark:#0060df;
+  --red:#FF3B30; --green:#34C759;
+  --line:rgba(15,23,42,.08);
+  --input-bg:rgba(255,255,255,.55);
+  --input-border:rgba(255,255,255,.7);
+  --card-bg:rgba(255,255,255,.45);
+  --b1:#dbeafe; --b2:#ede9fe; --b3:#fce7f3; --base:#eef2fb;
+  --radius:22px; --radius-sm:14px;
+}
+html.dark{
+  --glass-bg:rgba(28,28,32,.55);
+  --glass-border:rgba(255,255,255,.14);
+  --glass-hi:rgba(255,255,255,.28);
+  --glass-lo:rgba(255,255,255,.03);
+  --glass-shadow:
+    0 12px 40px rgba(0,0,0,.55),
+    0 2px 8px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.14),
+    inset 0 -1px 0 rgba(255,255,255,.04),
+    inset 0 0 40px rgba(120,160,255,.08);
+  --glass-shadow-hover:
+    0 18px 52px rgba(0,0,0,.65),
+    0 4px 12px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    inset 0 0 60px rgba(120,160,255,.14);
+  --text:#f2f2f7; --muted:#98989f;
+  --accent:#0A84FF; --accent-dark:#409CFF;
+  --red:#FF453A; --green:#30D158;
+  --line:rgba(255,255,255,.10);
+  --input-bg:rgba(44,44,50,.55);
+  --input-border:rgba(255,255,255,.12);
+  --card-bg:rgba(255,255,255,.06);
+  --b1:#1e3a5f; --b2:#2d1b4e; --b3:#4e1b3a; --base:#080810;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--text);line-height:1.5;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;
+  background:var(--base);
+  transition:background-color .35s,color .35s;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(55% 45% at 15% 15%,var(--b1) 0%,transparent 60%),
+    radial-gradient(50% 45% at 85% 10%,var(--b2) 0%,transparent 60%),
+    radial-gradient(55% 55% at 50% 95%,var(--b3) 0%,transparent 60%),
+    var(--base);
+  animation:floatBg 30s ease-in-out infinite;
+  transition:background .35s;
+}
+@keyframes floatBg{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  33%{transform:translate3d(3%,-2%,0) scale(1.06)}
+  66%{transform:translate3d(-2%,3%,0) scale(.97)}
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  opacity:.28;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#confettiCanvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:50;
+}
+a{color:var(--accent)}
+
+.topbar,.hero-card,.panel,.card,.hero-side{
+  position:relative;
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  box-shadow:var(--glass-shadow);
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  transition:background .35s,border-color .35s,box-shadow .25s,transform .25s;
+}
+.topbar::before,.hero-card::before,.panel::before,.card::before,.hero-side::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(135deg,var(--glass-hi) 0%,transparent 35%,transparent 65%,var(--glass-lo) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  pointer-events:none;z-index:2;
+  transition:background .35s;
+}
+.panel:hover,.hero-card:hover,.card:hover,.hero-side:hover{
+  box-shadow:var(--glass-shadow-hover);
+  transform:translateY(-1px);
+}
+
+.topbar{
+  position:sticky;top:12px;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  max-width:1120px;margin:12px auto 0;padding:12px 18px;
+  border-radius:999px;
+}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.03em;white-space:nowrap}
+.brand .brand-accent{color:var(--accent)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.nav a{text-decoration:none;color:var(--muted);font-weight:600;transition:color .15s}
+.nav a:hover{color:var(--accent)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+
+.lang-select,.theme-toggle{
+  padding:8px 12px;border-radius:999px;color:var(--text);font:inherit;
+  font-size:13px;font-weight:600;cursor:pointer;
+  background:var(--input-bg);
+  border:1px solid var(--input-border);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 0 20px rgba(255,255,255,.10);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  transition:background .2s,border-color .2s,transform .12s,box-shadow .2s;
+}
+.lang-select{padding-right:32px;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23888' d='M6 8 0 0h12z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+}
+.theme-toggle{padding:8px 12px;font-size:15px;line-height:1}
+.theme-toggle:hover{transform:scale(1.06)}
+html.dark .lang-select,html.dark .theme-toggle{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 20px rgba(255,255,255,.04);
+}
+
+.badge{
+  padding:6px 12px;border-radius:999px;
+  background:rgba(255,59,48,.14);color:var(--red);
+  font-size:12px;font-weight:700;white-space:nowrap;
+  border:1px solid rgba(255,59,48,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+main{max-width:1120px;margin:0 auto;padding:28px 16px 64px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-bottom:20px}
+.hero-card{padding:clamp(22px,4vw,40px)}
+.traffic-lights{display:flex;gap:8px;margin-bottom:20px}
+.tl{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.15)}
+.tl.red{background:#FF5F57}.tl.yellow{background:#FEBC2E}.tl.green{background:#28C840}
+h1{margin:0 0 14px;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.045em;font-weight:800}
+h1 .hl{color:var(--accent)}
+.lead{margin:0 0 20px;color:var(--muted);font-size:16px;max-width:62ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;border-radius:999px;
+  color:#fff;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;
+  background:linear-gradient(180deg,rgba(43,139,255,.95),rgba(10,132,255,.92));
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow:
+    0 8px 24px rgba(10,132,255,.40),
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -2px 6px rgba(0,60,160,.28);
+  backdrop-filter:blur(20px) saturate(200%);
+  -webkit-backdrop-filter:blur(20px) saturate(200%);
+  transition:transform .12s,box-shadow .15s,filter .15s;
+}
+.btn::before{
+  content:"";position:absolute;left:1px;right:1px;top:1px;height:48%;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),transparent);
+  pointer-events:none;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(10,132,255,.48),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 6px rgba(0,60,160,.30)}
+.btn:active{transform:translateY(0)}
+.btn.secondary{
+  background:rgba(10,132,255,.14);color:var(--accent-dark);
+  border:1px solid rgba(10,132,255,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 30px rgba(10,132,255,.10);
+}
+.btn.secondary::before{display:none}
+.btn.secondary:hover{background:rgba(10,132,255,.20)}
+.btn.small{padding:9px 15px;font-size:13px}
+
+.hero-side{padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.hero-side h2{margin:0;font-size:18px;letter-spacing:-.02em}
+.mini-stat{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.mini-stat:last-child{border-bottom:0}
+.mini-stat strong{white-space:nowrap;font-weight:700}
+
+.panel{padding:clamp(18px,3vw,28px);margin-bottom:20px;scroll-margin-top:90px}
+.panel h2{margin:0 0 16px;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em}
+
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.board-item{
+  padding:16px;border-radius:var(--radius-sm);
+  background:var(--card-bg);
+  border:1px solid var(--glass-border);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 20px rgba(255,255,255,.06);
+  backdrop-filter:blur(18px) saturate(180%);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);
+}
+.board-item span{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+.board-item strong{font-size:clamp(20px,3vw,30px);letter-spacing:-.035em;font-weight:800}
+.note{margin:0;color:var(--muted);font-size:14px}
+
+.countdown-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:12px;padding:12px 16px;border-radius:var(--radius-sm);
+  background:rgba(10,132,255,.08);
+  border:1px solid rgba(10,132,255,.22);
+  font-size:14px;
+}
+.countdown-bar strong{font-variant-numeric:tabular-nums;color:var(--accent-dark)}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+
+select,input[type="text"]{
+  width:100%;padding:11px 12px;border-radius:12px;
+  color:var(--text);font:inherit;outline:none;
+  background:var(--input-bg);
+  border:1px solid var(--input-border);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 0 20px rgba(255,255,255,.10);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  transition:border-color .12s,box-shadow .15s,background .3s;
+}
+html.dark select,html.dark input[type="text"]{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 20px rgba(255,255,255,.04);
+}
+select:focus,input[type="text"]:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(10,132,255,.22),inset 0 1px 0 rgba(255,255,255,.75);
+}
+.full{grid-column:1/-1}
+.form-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
+
+.ticket{
+  margin-top:20px;padding:20px;border-radius:var(--radius);
+  border:2px dashed rgba(10,132,255,.55);
+  background:rgba(10,132,255,.08);
+  box-shadow:inset 0 0 40px rgba(10,132,255,.06);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+}
+.ticket h3{margin:0 0 12px;font-size:22px;letter-spacing:-.02em}
+.ticket-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;font-size:14px}
+.ticket-grid div{padding:8px 0;border-bottom:1px solid var(--line)}
+.ticket-grid span{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
+.ticket-grid strong{font-weight:700}
+.ticket-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:14px;
+}
+.ticket-status{
+  display:inline-block;padding:6px 12px;border-radius:999px;
+  background:rgba(52,199,89,.18);color:var(--green);font-weight:700;font-size:13px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+.ticket-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.check-item{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px;border-radius:var(--radius-sm);
+  background:var(--card-bg);
+  border:1px solid var(--glass-border);
+  cursor:pointer;font-size:14px;font-weight:500;
+  transition:background .2s,opacity .2s,border-color .2s;
+}
+.check-item input{
+  width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex:0 0 auto;margin:0;
+}
+.check-item.done span{text-decoration:line-through;color:var(--muted)}
+.checklist-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:12px;font-size:13px;color:var(--muted);
+}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:16px}
+.card h3{margin:0 0 8px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+
+details{padding:12px 0;border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:var(--muted);font-size:14px}
+
+.fineprint{
+  position:relative;padding:18px;border-radius:var(--radius);
+  background:rgba(254,188,46,.16);
+  border:1px solid rgba(254,188,46,.40);
+  color:#6d551c;font-size:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 30px rgba(254,188,46,.06);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+}
+html.dark .fineprint{color:#f0c674;background:rgba(254,188,46,.10);border-color:rgba(254,188,46,.30)}
+
+footer{max-width:1120px;margin:0 auto;padding:0 16px 48px;color:var(--muted);font-size:13px}
+footer p{margin:0 0 8px}
+
+[dir="rtl"] .hero-actions,[dir="rtl"] .form-actions,[dir="rtl"] .nav,[dir="rtl"] .ticket-actions{flex-direction:row-reverse}
+[dir="rtl"] .mini-stat,[dir="rtl"] .board-item,[dir="rtl"] .card,[dir="rtl"] .check-item{text-align:right}
+
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.25));
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:999px;
+  backdrop-filter:blur(20px);
+}
+html.dark ::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));
+  border-color:rgba(255,255,255,.14);
+}
+
+@media (max-width:820px){
+  .hero,.form-grid,.cards,.board,.checklist{grid-template-columns:1fr}
+  .nav{display:none}
+  .ticket-grid{grid-template-columns:1fr}
+  .topbar{top:8px;margin:8px 12px 0;padding:10px 14px}
+}
+
+@media print{
+  body::before,body::after,.topbar,.hero,#queue,#checklist,#news,#faq,.fineprint,footer,#recordForm,.ticket-actions,#confettiCanvas{display:none !important}
+  main{padding:0}
+  .panel{box-shadow:none;border:0;background:transparent;padding:0}
+  .ticket{margin:0;border:2px dashed #333;background:#fff;color:#000}
+  .ticket[hidden]{display:block !important}
+}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand"><span data-i18n="brand_a">Гос</span><span class="brand-accent" data-i18n="brand_b">расстрел</span></div>
+  <nav class="nav">
+    <a href="#queue" data-i18n="nav_queue">Очередь</a>
+    <a href="#record" data-i18n="nav_record">Запись</a>
+    <a href="#checklist" data-i18n="nav_checklist">Чек-лист</a>
+    <a href="#news" data-i18n="nav_news">Новости</a>
+    <a href="#faq" data-i18n="nav_faq">Вопросы</a>
+  </nav>
+  <div class="topbar-right">
+    <select id="langSelect" class="lang-select" aria-label="Language">
+      <option value="ru">Русский</option>
+      <option value="en">English</option>
+      <option value="zh">中文</option>
+      <option value="hi">हिन्दी</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="ar">العربية</option>
+      <option value="bn">বাংলা</option>
+      <option value="pt">Português</option>
+      <option value="ur">اردو</option>
+    </select>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Theme">🌙</button>
+    <div class="badge" data-i18n="badge_satire">Это сатира</div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-card">
+      <div class="traffic-lights" aria-hidden="true"><span class="tl red"></span><span class="tl yellow"></span><span class="tl green"></span></div>
+      <h1><span data-i18n="hero_h1_a">Запись на</span> <span class="hl" data-i18n="hero_h1_b">1 января</span></h1>
+      <p class="lead" data-i18n="hero_lead">Сатирическая пародия на электронную очередь. Никто никого не расстреливает: 1 января записавшимся выдают новогоднюю хлопушку с конфетти. Уборка конфетти — самостоятельно.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#record" data-i18n="btn_record">Записаться в очередь</a>
+        <a class="btn secondary" href="#queue" data-i18n="btn_board">Посмотреть табло</a>
+        <button class="btn secondary" id="heroConfettiBtn" type="button" data-i18n="btn_confetti">🎉 Хлопушка</button>
+      </div>
+    </div>
+    <aside class="hero-side">
+      <h2 data-i18n="side_title">Коротко о ситуации</h2>
+      <div class="mini-stat"><span data-i18n="ms_windows_label">Окон работает</span><strong data-i18n="ms_windows_value">1 из 40</strong></div>
+      <div class="mini-stat"><span data-i18n="ms_wait_label">Среднее ожидание</span><strong data-i18n="ms_wait_value">2 г. 7 мес.</strong></div>
+      <div class="mini-stat"><span data-i18n="ms_ammo_label">Патроны</span><strong data-i18n="ms_ammo_value">баллами не оплачиваются</strong></div>
+      <div class="mini-stat"><span data-i18n="ms_shoes_label">Бахилы</span><strong data-i18n="ms_shoes_value">свои</strong></div>
+      <div class="mini-stat"><span data-i18n="ms_return_label">Возвращение</span><strong data-i18n="ms_return_value">6 января</strong></div>
+    </aside>
+  </section>
+
+  <section id="queue" class="panel">
+    <h2 data-i18n="queue_title">Табло очереди</h2>
+    <div class="board">
+      <div class="board-item"><span data-i18n="q_in_queue">В очереди</span><strong id="queueCount">147 000 000</strong></div>
+      <div class="board-item"><span data-i18n="q_windows_open">Окон открыто</span><strong>1 / 40</strong></div>
+      <div class="board-item"><span data-i18n="q_avg_wait">Среднее ожидание</span><strong data-i18n="ms_wait_value">2 г. 7 мес.</strong></div>
+    </div>
+    <p class="note" data-i18n="q_note">В остальных окнах: «нет сети», «период охлаждения» или «специалист на обеде».</p>
+    <div class="countdown-bar">
+      <span data-i18n="countdown_label">До выдачи новогодних хлопушек (1 января):</span>
+      <strong id="countdownValue">—</strong>
+    </div>
+  </section>
+
+  <section id="record" class="panel">
+    <h2 data-i18n="record_title">Электронная запись</h2>
+    <form id="recordForm">
+      <div class="form-grid">
+        <label><span data-i18n="lbl_avatar">Фото / аватар</span><select id="avatar" data-options="avatars"></select></label>
+        <label><span data-i18n="lbl_category">Категория гражданина</span><select id="category" data-options="categories"></select></label>
+        <label><span data-i18n="lbl_reason">Причина обращения</span><select id="reason" data-options="reasons"></select></label>
+        <label><span data-i18n="lbl_city">Город</span><select id="city" data-options="cities"></select></label>
+        <label><span data-i18n="lbl_branch">Отделение</span><select id="branch" data-options="branches"></select></label>
+        <label><span data-i18n="lbl_slot">Время приёма</span><select id="slot" data-options="slots"></select></label>
+        <label class="full"><span data-i18n="lbl_custom_reason">Своя причина</span><input id="customReason" type="text" data-i18n-placeholder="input_custom_placeholder" placeholder="Например: устал от уведомлений" /></label>
+        <div class="full form-actions">
+          <button class="btn" type="submit" data-i18n="btn_submit">Записаться</button>
+          <span class="note" data-i18n="note_local">Данные никуда не отправляются и хранятся только в браузере.</span>
+        </div>
+      </div>
+    </form>
+    <div id="ticket" class="ticket" hidden>
+      <h3 data-i18n="ticket_title">Электронный талон</h3>
+      <div class="ticket-grid">
+        <div><span data-i18n="t_number">Номер талона</span><strong id="ticketNumber">—</strong></div>
+        <div><span data-i18n="t_window">Окно приёма</span><strong id="ticketWindow">—</strong></div>
+        <div><span data-i18n="t_branch">Отделение</span><strong id="ticketBranch">—</strong></div>
+        <div><span data-i18n="t_slot">Дата и время</span><strong id="ticketSlot">—</strong></div>
+        <div><span data-i18n="t_avatar">Аватар</span><strong id="ticketAvatar">—</strong></div>
+        <div><span data-i18n="t_category">Категория</span><strong id="ticketCategory">—</strong></div>
+        <div><span data-i18n="t_reason">Причина</span><strong id="ticketReason">—</strong></div>
+        <div><span data-i18n="t_city">Город</span><strong id="ticketCity">—</strong></div>
+        <div class="full"><span data-i18n="t_service">Услуга</span><strong data-i18n="t_service_value">Хлопушка с конфетти</strong></div>
+      </div>
+      <div class="ticket-footer">
+        <div class="ticket-status" data-i18n="t_status">Статус: принято. Это сатира.</div>
+        <div class="ticket-actions">
+          <button class="btn small secondary" type="button" id="copyTicketBtn" data-i18n="btn_copy_ticket">Скопировать номер</button>
+          <button class="btn small secondary" type="button" id="printTicketBtn" data-i18n="btn_print_ticket">Распечатать</button>
+          <button class="btn small" type="button" id="ticketConfettiBtn" data-i18n="btn_confetti">🎉 Хлопушка</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist" class="panel">
+    <h2 data-i18n="checklist_title">Что взять с собой</h2>
+    <div id="checklistItems" class="checklist"></div>
+    <div class="checklist-meta">
+      <span id="checklistProgress">0 / 6</span>
+      <button class="btn small secondary" type="button" id="resetChecklistBtn" data-i18n="btn_reset_checklist">Сбросить отметки</button>
+    </div>
+  </section>
+
+  <section id="news" class="panel">
+    <h2 data-i18n="news_title">Новости портала</h2>
+    <div class="cards">
+      <article class="card"><h3 data-i18n="news1_title">Очередь достигла 147 миллионов</h3><p data-i18n="news1_text">Это больше, чем население. Специалисты уточняют: часть записавшихся — коты из МФЦ.</p></article>
+      <article class="card"><h3 data-i18n="news2_title">Открыли второе окно</h3><p data-i18n="news2_text">Но оно сразу ушло на обед. Вернётся после праздников.</p></article>
+      <article class="card"><h3 data-i18n="news3_title">Патроны баллами не оплачиваются</h3><p data-i18n="news3_text">Зато конфетти выдают без очереди. Иногда.</p></article>
+      <article class="card"><h3 data-i18n="news4_title">А что с ипотекой?</h3><p data-i18n="news4_text">Банки уточнили: хлопушка с конфетти от ежемесячного платежа не освобождает.</p></article>
+      <article class="card"><h3 data-i18n="news5_title">6 января всё заработает</h3><p data-i18n="news5_text">В сети уже договорились: «Не переживайте, мы шестого воскреснем» — как раз к рабочим дням.</p></article>
+      <article class="card"><h3 data-i18n="news6_title">Самоирония в тренде</h3><p data-i18n="news6_text">Официальный комментарий по мему: шутку до конца не поняли, но самоиронию одобрили.</p></article>
+    </div>
+  </section>
+
+  <section id="faq" class="panel">
+    <h2 data-i18n="faq_title">Вопросы и ответы</h2>
+    <details><summary data-i18n="faq1_q">Это реально?</summary><p data-i18n="faq1_a">Нет. Это сатирический мем. Никто никого не расстреливает.</p></details>
+    <details><summary data-i18n="faq2_q">Нужны ли бахилы?</summary><p data-i18n="faq2_a">Да, бахилы свои. Это единственное, что придётся взять с собой серьёзно.</p></details>
+    <details><summary data-i18n="faq3_q">Можно ли оплатить патроны баллами?</summary><p data-i18n="faq3_a">Нет. Баллы можно потратить на конфетти и новогоднюю мишуру.</p></details>
+    <details><summary data-i18n="faq4_q">Куда отправляются мои данные?</summary><p data-i18n="faq4_a">Никуда. В этой версии всё генерируется в браузере, без бэкенда.</p></details>
+    <details><summary data-i18n="faq5_q">Что будет с ипотекой?</summary><p data-i18n="faq5_a">Платить всё равно придётся. Но талончик можно сохранить на память.</p></details>
+    <details><summary data-i18n="faq6_q">Нужно ли брать паспорт?</summary><p data-i18n="faq6_a">Только чтобы показать его коту из МФЦ и получить одобрительное «мяу».</p></details>
+  </section>
+
+  <section class="fineprint">
+    <strong data-i18n="fineprint_label">Мелкий шрифт.</strong>
+    <span data-i18n="fineprint_text">Это сатирическая пародия. «Расстрел» здесь — метафора новогодней хлопушки. Никаких реальных расстрелов, очередей на насилие и сбора данных нет. 1 января записавшимся «разрешается» выстрелить хлопушкой с конфетти. Уборка конфетти — самостоятельно.</span>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footer_code">Код можно менять и использовать как основу для своей версии. Не является официальным сервисом.</p>
+</footer>
+
+<script>
+const LOCALES = {ru:"ru-RU",en:"en-US",zh:"zh-CN",hi:"hi-IN",es:"es-ES",fr:"fr-FR",ar:"ar-EG",bn:"bn-BD",pt:"pt-BR",ur:"ur-PK"};
+const RTL_LANGS = ["ar","ur"];
+
+const OPTION_GROUPS = {
+  avatars:["avatar_cat","avatar_grandma","avatar_penguin","avatar_auntie","avatar_none"],
+  categories:["cat_mortgage","cat_vacation","cat_olivier","cat_sleepy","cat_gestalt","cat_passerby"],
+  reasons:["reason_caviar","reason_chat","reason_internet","reason_gestalt","reason_responsibility","reason_custom"],
+  cities:["city_moscow","city_spb","city_nsk","city_ekb","city_none"],
+  branches:["branch_mfc404","branch_tree","branch_porch","branch_online"],
+  slots:["slot_night","slot_morning","slot_day","slot_evening","slot_jan6"]
+};
+
+const CHECKLIST_KEYS = ["chk_passport","chk_shoes","chk_mortgage","chk_popper","chk_broom","chk_powerbank"];
+
+const I18N = {
+ru:{
+  title:"Госрасстрел — сатирическая запись (мем)",
+  brand_a:"Гос",brand_b:"расстрел",nav_queue:"Очередь",nav_record:"Запись",nav_checklist:"Чек-лист",nav_news:"Новости",nav_faq:"Вопросы",
+  badge_satire:"Это сатира",hero_h1_a:"Запись на",hero_h1_b:"1 января",
+  hero_lead:"Сатирическая пародия на электронную очередь. Никто никого не расстреливает: 1 января записавшимся выдают новогоднюю хлопушку с конфетти. Уборка конфетти — самостоятельно.",
+  btn_record:"Записаться в очередь",btn_board:"Посмотреть табло",btn_confetti:"🎉 Хлопушка",side_title:"Коротко о ситуации",
+  ms_windows_label:"Окон работает",ms_windows_value:"1 из 40",ms_wait_label:"Среднее ожидание",ms_wait_value:"2 г. 7 мес.",
+  ms_ammo_label:"Патроны",ms_ammo_value:"баллами не оплачиваются",ms_shoes_label:"Бахилы",ms_shoes_value:"свои",
+  ms_return_label:"Возвращение",ms_return_value:"6 января",
+  queue_title:"Табло очереди",q_in_queue:"В очереди",q_windows_open:"Окон открыто",q_avg_wait:"Среднее ожидание",
+  q_note:"В остальных окнах: «нет сети», «период охлаждения» или «специалист на обеде».",
+  countdown_label:"До выдачи новогодних хлопушек (1 января):",countdown_done:"Уже можно запускать хлопушку с конфетти!",
+  countdown_fmt:"{d} дн. {h} ч {m} мин {s} с",
+  record_title:"Электронная запись",lbl_avatar:"Фото / аватар",lbl_category:"Категория гражданина",
+  lbl_reason:"Причина обращения",lbl_city:"Город",lbl_branch:"Отделение",lbl_slot:"Время приёма",lbl_custom_reason:"Своя причина",
+  input_custom_placeholder:"Например: устал от уведомлений",btn_submit:"Записаться",
+  note_local:"Данные никуда не отправляются и хранятся только в браузере.",
+  ticket_title:"Электронный талон",t_number:"Номер талона",t_window:"Окно приёма",t_branch:"Отделение",t_slot:"Дата и время",
+  t_avatar:"Аватар",t_category:"Категория",t_reason:"Причина",
+  t_city:"Город",t_service:"Услуга",t_service_value:"Хлопушка с конфетти",t_status:"Статус: принято. Это сатира.",
+  btn_copy_ticket:"Скопировать номер",btn_copied:"Скопировано!",btn_print_ticket:"Распечатать",
+  checklist_title:"Что взять с собой",btn_reset_checklist:"Сбросить отметки",
+  chk_passport:"Паспорт (показать коту из МФЦ)",chk_shoes:"Бахилы (строго свои)",
+  chk_mortgage:"Справка об ипотеке (на всякий случай)",chk_popper:"Хлопушка с конфетти",
+  chk_broom:"Веник и совок для уборки конфетти",chk_powerbank:"Пауэрбанк (если отключили мобильный интернет)",
+  news_title:"Новости портала",
+  news1_title:"Очередь достигла 147 миллионов",news1_text:"Это больше, чем население. Специалисты уточняют: часть записавшихся — коты из МФЦ.",
+  news2_title:"Открыли второе окно",news2_text:"Но оно сразу ушло на обед. Вернётся после праздников.",
+  news3_title:"Патроны баллами не оплачиваются",news3_text:"Зато конфетти выдают без очереди. Иногда.",
+  news4_title:"А что с ипотекой?",news4_text:"Банки уточнили: хлопушка с конфетти от ежемесячного платежа не освобождает.",
+  news5_title:"6 января всё заработает",news5_text:"В сети уже договорились: «Не переживайте, мы шестого воскреснем» — как раз к рабочим дням.",
+  news6_title:"Самоирония в тренде",news6_text:"Официальный комментарий по мему: шутку до конца не поняли, но самоиронию одобрили.",
+  faq_title:"Вопросы и ответы",
+  faq1_q:"Это реально?",faq1_a:"Нет. Это сатирический мем. Никто никого не расстреливает.",
+  faq2_q:"Нужны ли бахилы?",faq2_a:"Да, бахилы свои. Это единственное, что придётся взять с собой серьёзно.",
+  faq3_q:"Можно ли оплатить патроны баллами?",faq3_a:"Нет. Баллы можно потратить на конфетти и новогоднюю мишуру.",
+  faq4_q:"Куда отправляются мои данные?",faq4_a:"Никуда. В этой версии всё генерируется в браузере, без бэкенда.",
+  faq5_q:"Что будет с ипотекой?",faq5_a:"Платить всё равно придётся. Но талончик можно сохранить на память.",
+  faq6_q:"Нужно ли брать паспорт?",faq6_a:"Только чтобы показать его коту из МФЦ и получить одобрительное «мяу».",
+  fineprint_label:"Мелкий шрифт.",
+  fineprint_text:"Это сатирическая пародия. «Расстрел» здесь — метафора новогодней хлопушки. Никаких реальных расстрелов, очередей на насилие и сбора данных нет. 1 января записавшимся «разрешается» выстрелить хлопушкой с конфетти. Уборка конфетти — самостоятельно.",
+  footer_code:"Код можно менять и использовать как основу для своей версии. Не является официальным сервисом.",
+  avatar_cat:"Кот из МФЦ",avatar_grandma:"Бабушка с авоськой",avatar_penguin:"Пингвин-нигилист",
+  avatar_auntie:"Тётя из домового чата",avatar_none:"Без фото — и так сойдёт",
+  cat_mortgage:"Ипотечник со стажем",cat_vacation:"Только что из отпуска",cat_olivier:"Съел слишком много оливье",
+  cat_sleepy:"Не выспался",cat_gestalt:"Хочу закрыть гештальт",cat_passerby:"Просто мимо проходил",
+  reason_caviar:"Цены на икру к Новому году",reason_chat:"Слишком много уведомлений в домовом чате",
+  reason_internet:"Отключили мобильный интернет",
+  reason_gestalt:"Хочу закрыть гештальт",reason_responsibility:"Надо снять ответственность хотя бы на день",
+  reason_custom:"Своя причина",city_moscow:"Москва",city_spb:"Санкт-Петербург",
+  city_nsk:"Новосибирск",city_ekb:"Екатеринбург",city_none:"Не скажу",
+  branch_mfc404:"МФЦ №404 — «Окно на обеде»",branch_tree:"Пункт у главной ёлки",
+  branch_porch:"Второй подъезд (рядом с домофоном)",branch_online:"Онлайн — только посмотреть",
+  slot_night:"1 января, 00:00–06:00",slot_morning:"1 января, 06:00–12:00",
+  slot_day:"1 января, 12:00–18:00",slot_evening:"1 января, 18:00–23:59",
+  slot_jan6:"6 января (после праздников)"
+},
+en:{
+  title:"Gosrasstrel — satirical signup (meme)",
+  brand_a:"Gos",brand_b:"rasstrel",nav_queue:"Queue",nav_record:"Sign up",nav_checklist:"Checklist",nav_news:"News",nav_faq:"FAQ",
+  badge_satire:"This is satire",hero_h1_a:"Signup for",hero_h1_b:"January 1",
+  hero_lead:"A satirical parody of an electronic queue. Nobody shoots anyone: on January 1, registered users get a New Year's confetti popper. Cleaning up confetti is on you.",
+  btn_record:"Join the queue",btn_board:"View the board",btn_confetti:"🎉 Popper",side_title:"Quick facts",
+  ms_windows_label:"Windows open",ms_windows_value:"1 of 40",ms_wait_label:"Average wait",ms_wait_value:"2 yr 7 mo",
+  ms_ammo_label:"Ammo",ms_ammo_value:"not payable in points",ms_shoes_label:"Shoe covers",ms_shoes_value:"bring your own",
+  ms_return_label:"Return date",ms_return_value:"January 6",
+  queue_title:"Queue board",q_in_queue:"In queue",q_windows_open:"Windows open",q_avg_wait:"Average wait",
+  q_note:"Other windows: \"no network\", \"cooldown period\", or \"specialist at lunch\".",
+  countdown_label:"Until New Year confetti poppers (Jan 1):",countdown_done:"You can fire your confetti popper now!",
+  countdown_fmt:"{d}d {h}h {m}m {s}s",
+  record_title:"Electronic signup",lbl_avatar:"Photo / avatar",lbl_category:"Citizen category",
+  lbl_reason:"Reason for visit",lbl_city:"City",lbl_branch:"Branch",lbl_slot:"Time slot",lbl_custom_reason:"Custom reason",
+  input_custom_placeholder:"e.g. tired of notifications",btn_submit:"Sign up",
+  note_local:"Data is not sent anywhere and is stored only in your browser.",
+  ticket_title:"Electronic ticket",t_number:"Ticket number",t_window:"Service window",t_branch:"Branch",t_slot:"Date & time",
+  t_avatar:"Avatar",t_category:"Category",t_reason:"Reason",
+  t_city:"City",t_service:"Service",t_service_value:"Confetti popper",t_status:"Status: accepted. This is satire.",
+  btn_copy_ticket:"Copy number",btn_copied:"Copied!",btn_print_ticket:"Print",
+  checklist_title:"What to bring",btn_reset_checklist:"Reset checklist",
+  chk_passport:"Passport (to show the MFC cat)",chk_shoes:"Shoe covers (bring your own)",
+  chk_mortgage:"Mortgage statement (just in case)",chk_popper:"Confetti popper",
+  chk_broom:"Broom & dustpan for confetti cleanup",chk_powerbank:"Power bank (in case mobile internet is down)",
+  news_title:"Portal news",
+  news1_title:"Queue hits 147 million",news1_text:"That's more than the population. Experts clarify: some of those registered are MFC cats.",
+  news2_title:"Second window opened",news2_text:"But it immediately went to lunch. Will return after the holidays.",
+  news3_title:"Ammo not payable in points",news3_text:"Confetti is given without queue though. Sometimes.",
+  news4_title:"What about the mortgage?",news4_text:"Banks clarified: a confetti popper does not waive monthly payments.",
+  news5_title:"Back online Jan 6",news5_text:"People already joked: \"Don't worry, we'll resurrect on the 6th\" — right in time for workdays.",
+  news6_title:"Self-irony approved",news6_text:"Official comment on the meme: the joke wasn't fully understood, but self-irony was praised.",
+  faq_title:"Questions and answers",
+  faq1_q:"Is this real?",faq1_a:"No. It's a satirical meme. Nobody shoots anyone.",
+  faq2_q:"Do I need shoe covers?",faq2_a:"Yes, bring your own. That's the only thing to take seriously.",
+  faq3_q:"Can I pay for ammo with points?",faq3_a:"No. Points can be spent on confetti and New Year tinsel.",
+  faq4_q:"Where does my data go?",faq4_a:"Nowhere. In this version everything is generated in your browser, no backend.",
+  faq5_q:"What happens to my mortgage?",faq5_a:"You still have to pay it. At least you can keep the ticket as a souvenir.",
+  faq6_q:"Should I bring my passport?",faq6_a:"Only to show it to the MFC cat and get an approving meow.",
+  fineprint_label:"Fine print.",
+  fineprint_text:"This is a satirical parody. \"Shooting\" here is a metaphor for a New Year's popper. There are no real shootings, queues for violence, or data collection. On January 1, registered users are \"allowed\" to fire a confetti popper. Cleaning up confetti is on you.",
+  footer_code:"The code can be modified and used as a base for your own version. Not an official service.",
+  avatar_cat:"MFC cat",avatar_grandma:"Grandma with a string bag",avatar_penguin:"Nihilist penguin",
+  avatar_auntie:"Auntie from the building chat",avatar_none:"No photo — good enough",
+  cat_mortgage:"Seasoned mortgage holder",cat_vacation:"Just back from vacation",cat_olivier:"Ate too much Olivier salad",
+  cat_sleepy:"Didn't get enough sleep",cat_gestalt:"Want to close the gestalt",cat_passerby:"Just passing by",
+  reason_caviar:"Caviar prices for New Year",reason_chat:"Too many notifications in the building chat",
+  reason_internet:"Mobile internet was turned off",
+  reason_gestalt:"Want to close the gestalt",reason_responsibility:"Need to drop responsibility for at least a day",
+  reason_custom:"Custom reason",city_moscow:"Moscow",city_spb:"Saint Petersburg",
+  city_nsk:"Novosibirsk",city_ekb:"Yekaterinburg",city_none:"Won't say",
+  branch_mfc404:"MFC #404 — \"Window at Lunch\"",branch_tree:"Booth by the main New Year tree",
+  branch_porch:"Entrance #2 (by the intercom)",branch_online:"Online — just browsing",
+  slot_night:"Jan 1, 00:00–06:00",slot_morning:"Jan 1, 06:00–12:00",
+  slot_day:"Jan 1, 12:00–18:00",slot_evening:"Jan 1, 18:00–23:59",
+  slot_jan6:"Jan 6 (after the holidays)"
+},
+zh:{
+  title:"Gosrasstrel — 讽刺登记（迷因）",
+  brand_a:"Gos",brand_b:"rasstrel",nav_queue:"排队",nav_record:"登记",nav_checklist:"清单",nav_news:"新闻",nav_faq:"问答",
+  badge_satire:"这是讽刺",hero_h1_a:"登记",hero_h1_b:"1月1日",
+  hero_lead:"对电子排队系统的讽刺性戏仿。没有人会被枪决：1月1日登记者会获得新年彩带礼炮。清理彩带请自理。",
+  btn_record:"加入队列",btn_board:"查看看板",btn_confetti:"🎉 礼炮",side_title:"简要情况",
+  ms_windows_label:"开放窗口",ms_windows_value:"40个中1个",ms_wait_label:"平均等待",ms_wait_value:"2年7个月",
+  ms_ammo_label:"弹药",ms_ammo_value:"不能用积分支付",ms_shoes_label:"鞋套",ms_shoes_value:"自备",
+  ms_return_label:"恢复日期",ms_return_value:"1月6日",
+  queue_title:"排队看板",q_in_queue:"排队中",q_windows_open:"开放窗口",q_avg_wait:"平均等待",
+  q_note:"其他窗口：\"无网络\"、\"冷却期\"或\"专员午餐中\"。",
+  countdown_label:"距离发放新年礼炮（1月1日）：",countdown_done:"现在可以发射彩带礼炮了！",
+  countdown_fmt:"{d}天 {h}时 {m}分 {s}秒",
+  record_title:"电子登记",lbl_avatar:"照片 / 头像",lbl_category:"公民类别",
+  lbl_reason:"来访原因",lbl_city:"城市",lbl_branch:"网点",lbl_slot:"时间段",lbl_custom_reason:"自定义原因",
+  input_custom_placeholder:"例如：厌倦了通知",btn_submit:"登记",
+  note_local:"数据不会发送到任何地方，仅保存在您的浏览器中。",
+  ticket_title:"电子票",t_number:"票号",t_window:"服务窗口",t_branch:"网点",t_slot:"日期和时间",
+  t_avatar:"头像",t_category:"类别",t_reason:"原因",
+  t_city:"城市",t_service:"服务",t_service_value:"彩带礼炮",t_status:"状态：已受理。这是讽刺。",
+  btn_copy_ticket:"复制票号",btn_copied:"已复制！",btn_print_ticket:"打印",
+  checklist_title:"随身携带清单",btn_reset_checklist:"重置勾选",
+  chk_passport:"护照（给MFC的猫看）",chk_shoes:"鞋套（自备）",
+  chk_mortgage:"房贷证明（以防万一）",chk_popper:"彩带礼炮",
+  chk_broom:"扫帚和簸箕（清理彩带）",chk_powerbank:"充电宝（以防移动网络中断）",
+  news_title:"门户新闻",
+  news1_title:"队列达到1.47亿",news1_text:"超过人口总数。专家澄清：部分登记者是MFC的猫。",
+  news2_title:"第二个窗口开放",news2_text:"但立刻去吃午饭了。节后回来。",
+  news3_title:"弹药不能用积分支付",news3_text:"但彩带无需排队。有时。",
+  news4_title:"房贷怎么办？",news4_text:"银行澄清：彩带礼炮不能免除每月还款。",
+  news5_title:"1月6日恢复正常",news5_text:"网友早已约定：“别担心，我们6号复活”，正好赶上上班。",
+  news6_title:"自嘲精神获赞",news6_text:"官方回应：笑话还没完全看懂，但表扬了大家的自嘲精神。",
+  faq_title:"问答",
+  faq1_q:"这是真的吗？",faq1_a:"不是。这是讽刺迷因。没有人会被枪决。",
+  faq2_q:"需要鞋套吗？",faq2_a:"需要，自备。这是唯一需要认真对待的事。",
+  faq3_q:"可以用积分支付弹药吗？",faq3_a:"不可以。积分可以花在彩带和新年装饰上。",
+  faq4_q:"我的数据去哪里了？",faq4_a:"哪儿也不去。此版本中所有内容都在浏览器中生成，没有后端。",
+  faq5_q:"房贷怎么办？",faq5_a:"还是要照常还。但电子票可以留作纪念。",
+  faq6_q:"需要带护照吗？",faq6_a:"只需要拿给MFC的猫看，换取一声认可的喵。",
+  fineprint_label:"小字条款。",
+  fineprint_text:"这是讽刺性戏仿。这里的\"枪决\"是新年礼炮的隐喻。没有真实的枪决、暴力队列或数据收集。1月1日，登记者\"可以\"发射彩带礼炮。清理彩带请自理。",
+  footer_code:"代码可以修改并作为自己版本的基础。非官方服务。",
+  avatar_cat:"MFC的猫",avatar_grandma:"拎网兜的奶奶",avatar_penguin:"虚无主义企鹅",
+  avatar_auntie:"楼群聊天里的阿姨",avatar_none:"无照片——也行",
+  cat_mortgage:"资深房贷族",cat_vacation:"刚度假回来",cat_olivier:"吃了太多奥利维耶沙拉",
+  cat_sleepy:"没睡够",cat_gestalt:"想完成格式塔",cat_passerby:"只是路过",
+  reason_caviar:"新年前鱼子酱价格",reason_chat:"楼群聊天通知太多",
+  reason_internet:"移动网络被关闭",
+  reason_gestalt:"想完成格式塔",reason_responsibility:"至少一天卸下责任",
+  reason_custom:"自定义原因",city_moscow:"莫斯科",city_spb:"圣彼得堡",
+  city_nsk:"新西伯利亚",city_ekb:"叶卡捷琳堡",city_none:"不说",
+  branch_mfc404:"MFC #404 —「窗口午休中」",branch_tree:"主圣诞树旁服务点",
+  branch_porch:"二号单元门口（对讲机旁）",branch_online:"在线——只是看看",
+  slot_night:"1月1日 00:00–06:00",slot_morning:"1月1日 06:00–12:00",
+  slot_day:"1月1日 12:00–18:00",slot_evening:"1月1日 18:00–23:59",
+  slot_jan6:"1月6日（节后）"
+},
+hi:{
+  title:"गोसरास्त्रेल — व्यंग्यात्मक पंजीकरण (मीम)",
+  brand_a:"Gos",brand_b:"rasstrel",nav_queue:"कतार",nav_record:"पंजीकरण",nav_checklist:"चेकलिस्ट",nav_news:"समाचार",nav_faq:"सवाल-जवाब",
+  badge_satire:"यह व्यंग्य है",hero_h1_a:"1 जनवरी के लिए",hero_h1_b:"पंजीकरण",
+  hero_lead:"इलेक्ट्रॉनिक कतार की व्यंग्यात्मक पैरोडी। कोई किसी को गोली नहीं मारता: 1 जनवरी को पंजीकृत लोगों को नए साल का कन्फ़ेटी पॉपर मिलता है। कन्फ़ेटी की सफाई आपकी ज़िम्मेदारी है।",
+  btn_record:"कतार में शामिल हों",btn_board:"बोर्ड देखें",btn_confetti:"🎉 पॉपर",side_title:"संक्षिप्त जानकारी",
+  ms_windows_label:"खुली खिड़कियाँ",ms_windows_value:"40 में से 1",ms_wait_label:"औसत प्रतीक्षा",ms_wait_value:"2 वर्ष 7 माह",
+  ms_ammo_label:"गोला-बारूद",ms_ammo_value:"अंकों से भुगतान नहीं",ms_shoes_label:"जूता कवर",ms_shoes_value:"अपने लाएँ",
+  ms_return_label:"वापसी",ms_return_value:"6 जनवरी",
+  queue_title:"कतार बोर्ड",q_in_queue:"कतार में",q_windows_open:"खुली खिड़कियाँ",q_avg_wait:"औसत प्रतीक्षा",
+  q_note:"अन्य खिड़कियाँ: \"नेटवर्क नहीं\", \"कूलडाउन अवधि\", या \"विशेषज्ञ भोजन पर\"।",
+  countdown_label:"नए साल के कन्फ़ेटी पॉपर तक (1 जनवरी):",countdown_done:"अब आप कन्फ़ेटी पॉपर चला सकते हैं!",
+  countdown_fmt:"{d} दिन {h} घं {m} मि {s} से",
+  record_title:"इलेक्ट्रॉनिक पंजीकरण",lbl_avatar:"फ़ोटो / अवतार",lbl_category:"नागरिक श्रेणी",
+  lbl_reason:"आने का कारण",lbl_city:"शहर",lbl_branch:"शाखा",lbl_slot:"समय स्लॉट",lbl_custom_reason:"कस्टम कारण",
+  input_custom_placeholder:"जैसे: सूचनाओं से थक गया",btn_submit:"पंजीकरण करें",
+  note_local:"डेटा कहीं नहीं भेजा जाता और केवल आपके ब्राउज़र में संग्रहीत होता है।",
+  ticket_title:"इलेक्ट्रॉनिक टिकट",t_number:"टिकट नंबर",t_window:"सेवा खिड़की",t_branch:"शाखा",t_slot:"तारीख और समय",
+  t_avatar:"अवतार",t_category:"श्रेणी",t_reason:"कारण",
+  t_city:"शहर",t_service:"सेवा",t_service_value:"कन्फ़ेटी पॉपर",t_status:"स्थिति: स्वीकृत। यह व्यंग्य है।",
+  btn_copy_ticket:"नंबर कॉपी करें",btn_copied:"कॉपी हो गया!",btn_print_ticket:"प्रिंट",
+  checklist_title:"साथ क्या लाएँ",btn_reset_checklist:"रीसेट करें",
+  chk_passport:"पासपोर्ट (MFC की बिल्ली को दिखाने के लिए)",chk_shoes:"जूता कवर (अपने लाएँ)",
+  chk_mortgage:"मॉर्टगेज विवरण (सावधानी के लिए)",chk_popper:"कन्फ़ेटी पॉपर",
+  chk_broom:"कन्फ़ेटी साफ़ करने के लिए झाड़ू और सूपड़ा",chk_powerbank:"पावर बैंक (अगर मोबाइल इंटरनेट बंद हो)",
+  news_title:"पोर्टल समाचार",
+  news1_title:"कतार 14.7 करोड़ तक पहुँची",news1_text:"यह जनसंख्या से भी अधिक है। विशेषज्ञ स्पष्ट करते हैं: कुछ पंजीकृत MFC की बिल्लियाँ हैं।",
+  news2_title:"दूसरी खिड़की खुली",news2_text:"लेकिन वह तुरंत भोजन पर चली गई। छुट्टियों के बाद लौटेगी।",
+  news3_title:"गोला-बारूद अंकों से नहीं",news3_text:"लेकिन कन्फ़ेटी बिना कतार मिलती है। कभी-कभी।",
+  news4_title:"मॉर्टगेज का क्या होगा?",news4_text:"बैंकों ने स्पष्ट किया: कन्फ़ेटी पॉपर से मासिक किस्त माफ़ नहीं होती।",
+  news5_title:"6 जनवरी को फिर से शुरू",news5_text:"ऑनलाइन मज़ाक पहले ही तय है: \"चिंता मत करो, हम 6 तारीख को लौट आएंगे\"।",
+  news6_title:"आत्म-व्यंग्य को सराहना",news6_text:"आधिकारिक टिप्पणी: मज़ाक पूरी तरह समझ नहीं आया, पर आत्म-व्यंग्य की तारीफ़ की गई।",
+  faq_title:"सवाल और जवाब",
+  faq1_q:"क्या यह सच है?",faq1_a:"नहीं। यह एक व्यंग्यात्मक मीम है। कोई किसी को गोली नहीं मारता।",
+  faq2_q:"क्या जूता कवर चाहिए?",faq2_a:"हाँ, अपने लाएँ। यही एकमात्र गंभीर बात है।",
+  faq3_q:"क्या गोला-बारूद अंकों से खरीद सकते हैं?",faq3_a:"नहीं। अंक कन्फ़ेटी और नए साल की सजावट पर खर्च किए जा सकते हैं।",
+  faq4_q:"मेरा डेटा कहाँ जाता है?",faq4_a:"कहीं नहीं। इस संस्करण में सब कुछ आपके ब्राउज़र में उत्पन्न होता है, कोई बैकएंड नहीं।",
+  faq5_q:"मॉर्टगेज का क्या होगा?",faq5_a:"किस्त फिर भी चुकानी होगी। टिकट को यादगार के रूप में रख सकते हैं।",
+  faq6_q:"क्या पासपोर्ट लाना होगा?",faq6_a:"सिर्फ़ MFC की बिल्ली को दिखाकर एक 'म्याऊ' पाने के लिए।",
+  fineprint_label:"छोटा प्रिंट।",
+  fineprint_text:"यह व्यंग्यात्मक पैरोडी है। यहाँ \"गोलीबारी\" नए साल के पॉपर का रूपक है। कोई वास्तविक गोलीबारी, हिंसा की कतार या डेटा संग्रह नहीं है। 1 जनवरी को पंजीकृत लोग \"कन्फ़ेटी पॉपर चला सकते हैं\"। कन्फ़ेटी की सफाई आपकी ज़िम्मेदारी है।",
+  footer_code:"कोड को संशोधित किया जा सकता है और अपने संस्करण के आधार के रूप में उपयोग किया जा सकता है। आधिकारिक सेवा नहीं।",
+  avatar_cat:"MFC की बिल्ली",avatar_grandma:"थैली वाली दादी",avatar_penguin:"नायक पेंगुइन",
+  avatar_auntie:"बिल्डिंग चैट वाली आंटी",avatar_none:"बिना फ़ोटो — चलेगा",
+  cat_mortgage:"अनुभवी मॉर्टगेज धारक",cat_vacation:"अभी छुट्टी से लौटा",cat_olivier:"बहुत ज़्यादा ओलिवियर सलाद खाया",
+  cat_sleepy:"नींद पूरी नहीं हुई",cat_gestalt:"गेस्टाल्ट बंद करना चाहता हूँ",cat_passerby:"बस गुज़र रहा था",
+  reason_caviar:"नए साल पर कैवियार की कीमतें",reason_chat:"बिल्डिंग चैट में बहुत सारी सूचनाएँ",
+  reason_internet:"मोबाइल इंटरनेट बंद था",
+  reason_gestalt:"गेस्टाल्ट बंद करना चाहता हूँ",reason_responsibility:"कम से कम एक दिन ज़िम्मेदारी से मुक्ति चाहिए",
+  reason_custom:"कस्टम कारण",city_moscow:"मॉस्को",city_spb:"सेंट पीटर्सबर्ग",
+  city_nsk:"नोवोसिबिर्स्क",city_ekb:"येकातेरिनबर्ग",city_none:"नहीं बताऊँगा",
+  branch_mfc404:"MFC #404 — \"खिड़की भोजन पर\"",branch_tree:"मुख्य क्रिसमस ट्री के पास",
+  branch_porch:"दूसरा प्रवेश द्वार",branch_online:"ऑनलाइन — बस देखने के लिए",
+  slot_night:"1 जनवरी, 00:00–06:00",slot_morning:"1 जनवरी, 06:00–12:00",
+  slot_day:"1 जनवरी, 12:00–18:00",slot_evening:"1 जनवरी, 18:00–23:59",
+  slot_jan6:"6 जनवरी (छुट्टियों के बाद)"
+},
+es:{
+  title:"Gosrasstrel — registro satírico (meme)",
+  brand_a:"Gos",brand_b:"rasstrel",nav_queue:"Cola",nav_record:"Registro",nav_checklist:"Lista",nav_news:"Noticias",nav_faq:"Preguntas",
+  badge_satire:"Esto es sátira",hero_h1_a:"Registro para el",hero_h1_b:"1 de enero",
+  hero_lead:"Una parodia satírica de una cola electrónica. Nadie dispara a nadie: el 1 de enero los registrados reciben un cañón de confeti de Año Nuevo. Limpiar el confeti corre por tu cuenta.",
+  btn_record:"Unirse a la cola",btn_board:"Ver el tablero",btn_confetti:"🎉 Confeti",side_title:"Datos rápidos",
+  ms_windows_label:"Ventanas abiertas",ms_windows_value:"1 de 40",ms_wait_label:"Espera media",ms_wait_value:"2 años 7 meses",
+  ms_ammo_label:"Munición",ms_ammo_value:"no se paga con puntos",ms_shoes_label:"Cubrezapatos",ms_shoes_value:"los tuyos",
+  ms_return_label:"Regreso",ms_return_value:"6 de enero",
+  queue_title:"Tablero de cola",q_in_queue:"En cola",q_windows_open:"Ventanas abiertas",q_avg_wait:"Espera media",
+  q_note:"Otras ventanas: \"sin red\", \"periodo de enfriamiento\" o \"especialista en el almuerzo\".",
+  countdown_label:"Hasta los cañones de confeti (1 de enero):",countdown_done:"¡Ya puedes lanzar tu cañón de confeti!",
+  countdown_fmt:"{d}d {h}h {m}m {s}s",
+  record_title:"Registro electrónico",lbl_avatar:"Foto / avatar",lbl_category:"Categoría de ciudadano",
+  lbl_reason:"Motivo de la visita",lbl_city:"Ciudad",lbl_branch:"Sucursal",lbl_slot:"Horario",lbl_custom_reason:"Motivo personalizado",
+  input_custom_placeholder:"p. ej.: harto de notificaciones",btn_submit:"Registrarse",
+  note_local:"Los datos no se envían a ningún lugar y se almacenan solo en tu navegador.",
+  ticket_title:"Boleto electrónico",t_number:"Número de boleto",t_window:"Ventana de atención",t_branch:"Sucursal",t_slot:"Fecha y hora",
+  t_avatar:"Avatar",t_category:"Categoría",t_reason:"Motivo",
+  t_city:"Ciudad",t_service:"Servicio",t_service_value:"Cañón de confeti",t_status:"Estado: aceptado. Esto es sátira.",
+  btn_copy_ticket:"Copiar número",btn_copied:"¡Copiado!",btn_print_ticket:"Imprimir",
+  checklist_title:"Qué llevar contigo",btn_reset_checklist:"Reiniciar lista",
+  chk_passport:"Pasaporte (para enseñárselo al gato del MFC)",chk_shoes:"Cubrezapatos (los tuyos)",
+  chk_mortgage:"Estado de la hipoteca (por si acaso)",chk_popper:"Cañón de confeti",
+  chk_broom:"Escoba y recogedor para el confeti",chk_powerbank:"Batería portátil (si se corta internet móvil)",
+  news_title:"Noticias del portal",
+  news1_title:"La cola llega a 147 millones",news1_text:"Más que la población. Los expertos aclaran: algunos registrados son gatos del MFC.",
+  news2_title:"Se abrió la segunda ventana",news2_text:"Pero se fue a almorzar de inmediato. Volverá después de las fiestas.",
+  news3_title:"La munición no se paga con puntos",news3_text:"Pero el confeti se da sin cola. A veces.",
+  news4_title:"¿Qué pasa con la hipoteca?",news4_text:"Los bancos aclararon: el cañón de confeti no cancela la cuota mensual.",
+  news5_title:"Todo vuelve el 6 de enero",news5_text:"En redes ya bromearon: «No se preocupen, resucitamos el 6» — justo para volver al trabajo.",
+  news6_title:"Autoironía aprobada",news6_text:"Comentario oficial: no entendieron del todo el chiste, pero elogiaron la autoironía.",
+  faq_title:"Preguntas y respuestas",
+  faq1_q:"¿Esto es real?",faq1_a:"No. Es un meme satírico. Nadie dispara a nadie.",
+  faq2_q:"¿Necesito cubrezapatos?",faq2_a:"Sí, los tuyos. Es lo único que hay que tomar en serio.",
+  faq3_q:"¿Puedo pagar la munición con puntos?",faq3_a:"No. Los puntos se pueden gastar en confeti y oropel de Año Nuevo.",
+  faq4_q:"¿A dónde van mis datos?",faq4_a:"A ningún lugar. En esta versión todo se genera en tu navegador, sin backend.",
+  faq5_q:"¿Qué pasa con la hipoteca?",faq5_a:"Igual hay que pagarla. Al menos puedes guardar el boleto de recuerdo.",
+  faq6_q:"¿Necesito llevar pasaporte?",faq6_a:"Solo para enseñárselo al gato del MFC y recibir un miau de aprobación.",
+  fineprint_label:"Letra pequeña.",
+  fineprint_text:"Esto es una parodia satírica. \"Disparar\" aquí es una metáfora de un cañón de Año Nuevo. No hay disparos reales, colas para la violencia ni recolección de datos. El 1 de enero los registrados \"pueden\" disparar un cañón de confeti. Limpiar el confeti corre por tu cuenta.",
+  footer_code:"El código se puede modificar y usar como base para tu propia versión. No es un servicio oficial.",
+  avatar_cat:"Gato del MFC",avatar_grandma:"Abuela con bolsa de red",avatar_penguin:"Pingüino nihilista",
+  avatar_auntie:"Tía del chat del edificio",avatar_none:"Sin foto — así vale",
+  cat_mortgage:"Hipotecado con experiencia",cat_vacation:"Recién llegado de vacaciones",cat_olivier:"Comió demasiado Olivier",
+  cat_sleepy:"No durmió suficiente",cat_gestalt:"Quiero cerrar la gestalt",cat_passerby:"Solo pasaba por ahí",
+  reason_caviar:"Precios del caviar para Año Nuevo",reason_chat:"Demasiadas notificaciones en el chat del edificio",
+  reason_internet:"Se cortó el internet móvil",
+  reason_gestalt:"Quiero cerrar la gestalt",reason_responsibility:"Necesito soltar la responsabilidad al menos por un día",
+  reason_custom:"Motivo personalizado",city_moscow:"Moscú",city_spb:"San Petersburgo",
+  city_nsk:"Novosibirsk",city_ekb:"Ekaterimburgo",city_none:"No diré",
+  branch_mfc404:"MFC #404 — «Ventana en el almuerzo»",branch_tree:"Puesto junto al árbol principal",
+  branch_porch:"Portal n.º 2 (junto al telefonillo)",branch_online:"Online — solo mirando",
+  slot_night:"1 de enero, 00:00–06:00",slot_morning:"1 de enero, 06:00–12:00",
+  slot_day:"1 de enero, 12:00–18:00",slot_evening:"1 de enero, 18:00–23:59",
+  slot_jan6:"6 de enero (después de las fiestas)"
+},
+fr:{
+  title:"Gosrasstrel — inscription satirique (mème)",
+  brand_a:"Gos",brand_b:"rasstrel",nav_queue:"File",nav_record:"Inscription",nav_checklist:"Liste",nav_news:"Actualités",nav_faq:"FAQ",
+  badge_satire:"C'est une satire",hero_h1_a:"Inscription pour le",hero_h1_b:"1er janvier",
+  hero_lead:"Une parodie satirique d'une file électronique. Personne ne tire sur personne : le 1er janvier, les inscrits reçoivent un pétard à confettis du Nouvel An. Le nettoyage des confettis est à votre charge.",
+  btn_record:"Rejoindre la file",btn_board:"Voir le tableau",btn_confetti:"🎉 Confettis",side_title:"En bref",
+  ms_windows_label:"Fenêtres ouvertes",ms_windows_value:"1 sur 40",ms_wait_label:"Attente moyenne",ms_wait_value:"2 ans 7 mois",
+  ms_ammo_label:"Munitions",ms_ammo_value:"non payables en points",ms_shoes_label:"Surchaussures",ms_shoes_value:"les vôtres",
+  ms_return_label:"Retour",ms_return_value:"6 janvier",
+  queue_title:"Tableau de file",q_in_queue:"Dans la file",q_windows_open:"Fenêtres ouvertes",q_avg_wait:"Attente moyenne",
+  q_note:"Autres fenêtres : « pas de réseau », « période de refroidissement » ou « spécialiste au déjeuner ».",
+  countdown_label:"Avant la distribution de confettis (1er janv.) :",countdown_done:"Vous pouvez tirer votre pétard à confettis !",
+  countdown_fmt:"{d}j {h}h {m}m {s}s",
+  record_title:"Inscription électronique",lbl_avatar:"Photo / avatar",lbl_category:"Catégorie de citoyen",
+  lbl_reason:"Motif de la visite",lbl_city:"Ville",lbl_branch:"Agence",lbl_slot:"Créneau",lbl_custom_reason:"Motif personnalisé",
+  input_custom_placeholder:"p. ex. : fatigué des notifications",btn_submit:"S'inscrire",
+  note_local:"Les données ne sont envoyées nulle part et sont stockées uniquement dans votre navigateur.",
+  ticket_title:"Ticket électronique",t_number:"Numéro de ticket",t_window:"Fenêtre de service",t_branch:"Agence",t_slot:"Date et heure",
+  t_avatar:"Avatar",t_category:"Catégorie",t_reason:"Motif",
+  t_city:"Ville",t_service:"Service",t_service_value:"Pétard à confettis",t_status:"Statut : accepté. C'est une satire.",
+  btn_copy_ticket:"Copier le numéro",btn_copied:"Copié !",btn_print_ticket:"Imprimer",
+  checklist_title:"À apporter",btn_reset_checklist:"Réinitialiser",
+  chk_passport:"Passeport (pour le montrer au chat du MFC)",chk_shoes:"Surchaussures (les vôtres)",
+  chk_mortgage:"Relevé d'hypothèque (au cas où)",chk_popper:"Pétard à confettis",
+  chk_broom:"Balai et pelle pour les confettis",chk_powerbank:"Batterie externe (si l'internet mobile coupe)",
+  news_title:"Actualités du portail",
+  news1_title:"La file atteint 147 millions",news1_text:"Plus que la population. Les experts précisent : certains inscrits sont des chats du MFC.",
+  news2_title:"La deuxième fenêtre est ouverte",news2_text:"Mais elle est partie déjeuner immédiatement. Elle reviendra après les fêtes.",
+  news3_title:"Les munitions ne sont pas payables en points",news3_text:"Mais les confettis sont distribués sans file. Parfois.",
+  news4_title:"Et l'hypothèque ?",news4_text:"Les banques précisent : un pétard à confettis n'annule pas la mensualité.",
+  news5_title:"Retour le 6 janvier",news5_text:"On plaisante déjà : « Pas de panique, on ressuscite le 6 » — juste à temps pour le bureau.",
+  news6_title:"Autodérision saluée",news6_text:"Commentaire officiel : la blague n'a pas été totalement comprise, mais l'autodérision a été saluée.",
+  faq_title:"Questions et réponses",
+  faq1_q:"Est-ce réel ?",faq1_a:"Non. C'est un mème satirique. Personne ne tire sur personne.",
+  faq2_q:"Ai-je besoin de surchaussures ?",faq2_a:"Oui, les vôtres. C'est la seule chose à prendre au sérieux.",
+  faq3_q:"Puis-je payer les munitions avec des points ?",faq3_a:"Non. Les points peuvent être dépensés en confettis et en guirlandes du Nouvel An.",
+  faq4_q:"Où vont mes données ?",faq4_a:"Nulle part. Dans cette version, tout est généré dans votre navigateur, sans backend.",
+  faq5_q:"Qu'en est-il de mon hypothèque ?",faq5_a:"Il faudra quand même la payer. Vous pouvez garder le ticket en souvenir.",
+  faq6_q:"Faut-il apporter son passeport ?",faq6_a:"Seulement pour le montrer au chat du MFC et recevoir un miaou d'approbation.",
+  fineprint_label:"Petits caractères.",
+  fineprint_text:"Ceci est une parodie satirique. « Tirer » ici est une métaphore d'un pétard du Nouvel An. Il n'y a pas de tirs réels, de files pour la violence ni de collecte de données. Le 1er janvier, les inscrits « peuvent » tirer un pétard à confettis. Le nettoyage des confettis est à votre charge.",
+  footer_code:"Le code peut être modifié et utilisé comme base pour votre propre version. Pas un service officiel.",
+  avatar_cat:"Chat du MFC",avatar_grandma:"Mamie avec filet",avatar_penguin:"Pingouin nihiliste",
+  avatar_auntie:"Tata du chat d'immeuble",avatar_none:"Sans photo — ça ira",
+  cat_mortgage:"Hypothécaire expérimenté",cat_vacation:"Tout juste revenu de vacances",cat_olivier:"A trop mangé d'Olivier",
+  cat_sleepy:"N'a pas assez dormi",cat_gestalt:"Veux clore la gestalt",cat_passerby:"Passait par là",
+  reason_caviar:"Prix du caviar pour le Nouvel An",reason_chat:"Trop de notifications dans le chat d'immeuble",
+  reason_internet:"L'internet mobile a été coupé",
+  reason_gestalt:"Veux clore la gestalt",reason_responsibility:"Besoin de lâcher la responsabilité au moins un jour",
+  reason_custom:"Motif personnalisé",city_moscow:"Moscou",city_spb:"Saint-Pétersbourg",
+  city_nsk:"Novossibirsk",city_ekb:"Iekaterinbourg",city_none:"Je ne dirai pas",
+  branch_mfc404:"MFC #404 — « Fenêtre en pause déjeuner »",branch_tree:"Stand près du grand sapin",
+  branch_porch:"Entrée n°2 (près de l'interphone)",branch_online:"En ligne — juste pour voir",
+  slot_night:"1er janvier, 00:00–06:00",slot_morning:"1er janvier, 06:00–12:00",
+  slot_day:"1er janvier, 12:00–18:00",slot_evening:"1er janvier, 18:00–23:59",
+  slot_jan6:"6 janvier (après les fêtes)"
+},
+ar:{
+  title:"Gosrasstrel — تسجيل ساخر (ميم)",
+  brand_a:"Gos",brand_b:"rasstrel",nav_queue:"الطابور",nav_record:"التسجيل",nav_checklist:"القائمة",nav_news:"الأخبار",nav_faq:"الأسئلة",
+  badge_satire:"هذه سخرية",hero_h1_a:"التسجيل في",hero_h1_b:"1 يناير",
+  hero_lead:"محاكاة ساخرة لطابور إلكتروني. لا أحد يطلق النار على أحد: في 1 يناير يحصل المسجلون على مفرقعات كونفيتي للعام الجديد. تنظيف الكونفيتي على مسؤوليتك.",
+  btn_record:"انضم إلى الطابور",btn_board:"عرض اللوحة",btn_confetti:"🎉 كونفيتي",side_title:"باختصار",
+  ms_windows_label:"النوافذ المفتوحة",ms_windows_value:"1 من 40",ms_wait_label:"متوسط الانتظار",ms_wait_value:"سنتان و7 أشهر",
+  ms_ammo_label:"الذخيرة",ms_ammo_value:"لا تُدفع بالنقاط",ms_shoes_label:"أغطية الأحذية",ms_shoes_value:"أحضرها معك",
+  ms_return_label:"العودة",ms_return_value:"6 يناير",
+  queue_title:"لوحة الطابور",q_in_queue:"في الطابور",q_windows_open:"النوافذ المفتوحة",q_avg_wait:"متوسط الانتظار",
+  q_note:"نوافذ أخرى: \"لا شبكة\"، \"فترة تهدئة\"، أو \"المختص في الغداء\".",
+  countdown_label:"حتى توزيع مفرقعات الكونفيتي (1 يناير):",countdown_done:"يمكنك إطلاق مفرقعات الكونفيتي الآن!",
+  countdown_fmt:"{d} ي {h} س {m} د {s} ث",
+  record_title:"التسجيل الإلكتروني",lbl_avatar:"الصورة / الصورة الرمزية",lbl_category:"فئة المواطن",
+  lbl_reason:"سبب الزيارة",lbl_city:"المدينة",lbl_branch:"الفرع",lbl_slot:"الموعد",lbl_custom_reason:"سبب مخصص",
+  input_custom_placeholder:"مثال: سئمت من الإشعارات",btn_submit:"سجّل",
+  note_local:"لا تُرسل البيانات إلى أي مكان وتُحفظ فقط في متصفحك.",
+  ticket_title:"التذكرة الإلكترونية",t_number:"رقم التذكرة",t_window:"نافذة الخدمة",t_branch:"الفرع",t_slot:"التاريخ والوقت",
+  t_avatar:"الصورة الرمزية",t_category:"الفئة",t_reason:"السبب",
+  t_city:"المدينة",t_service:"الخدمة",t_service_value:"مفرقعات الكونفيتي",t_status:"الحالة: مقبول. هذه سخرية.",
+  btn_copy_ticket:"نسخ الرقم",btn_copied:"تم النسخ!",btn_print_ticket:"طباعة",
+  checklist_title:"ماذا تحضر معك",btn_reset_checklist:"إعادة تعيين",
+  chk_passport:"جواز السفر (لعرضه على قطة MFC)",chk_shoes:"أغطية الأحذية (أحضرها معك)",
+  chk_mortgage:"كشف الرهن العقاري (للاحتياط)",chk_popper:"مفرقعات الكونفيتي",
+  chk_broom:"مكنسة ومجرفة لتنظيف الكونفيتي",chk_powerbank:"بطارية خارجية (في حال انقطاع الإنترنت)",
+  news_title:"أخبار البوابة",
+  news1_title:"الطابور يبلغ 147 مليوناً",news1_text:"أكثر من عدد السكان. يوضح الخبراء: بعض المسجلين قطط MFC.",
+  news2_title:"فُتحت النافذة الثانية",news2_text:"لكنها ذهبت لتناول الغداء فوراً. ستعود بعد العطلات.",
+  news3_title:"الذخيرة لا تُدفع بالنقاط",news3_text:"لكن الكونفيتي يُوزع بدون طابور. أحياناً.",
+  news4_title:"ماذا عن الرهن العقاري؟",news4_text:"أوضحت البنوك: مفرقعات الكونفيتي لا تلغي القسط الشهري.",
+  news5_title:"العودة في 6 يناير",news5_text:"يتمازح الناس بالفعل: «لا تقلقوا، سنعود يوم السادس» في الموعد للعمل.",
+  news6_title:"إشادة بالسخرية الذاتية",news6_text:"تعليق رسمي: لم تُفهم النكتة بالكامل لكن تمت الإشادة بروح الدعابة.",
+  faq_title:"أسئلة وأجوبة",
+  faq1_q:"هل هذا حقيقي؟",faq1_a:"لا. هذا ميم ساخر. لا أحد يطلق النار على أحد.",
+  faq2_q:"هل أحتاج أغطية أحذية؟",faq2_a:"نعم، أحضرها معك. هذا الشيء الوحيد الذي يجب أخذه بجدية.",
+  faq3_q:"هل يمكنني دفع ثمن الذخيرة بالنقاط؟",faq3_a:"لا. يمكن إنفاق النقاط على الكونفيتي وزينة العام الجديد.",
+  faq4_q:"إلى أين تذهب بياناتي؟",faq4_a:"إلى لا مكان. في هذا الإصدار يُولَّد كل شيء في متصفحك بدون خادم.",
+  faq5_q:"ماذا سيحدث للرهن العقاري؟",faq5_a:"ستظل مضطراً للدفع. يمكنك الاحتفاظ بالتذكرة للذكرى.",
+  faq6_q:"هل أحتاج جواز السفر؟",faq6_a:"فقط لعرضه على قطة MFC والحصول على مواء موافقة.",
+  fineprint_label:"الشروط الصغيرة.",
+  fineprint_text:"هذه محاكاة ساخرة. \"الإطلاق\" هنا استعارة لمفرقعات العام الجديد. لا توجد إطلاقات نارية حقيقية ولا طوابير للعنف ولا جمع بيانات. في 1 يناير \"يُسمح\" للمسجلين بإطلاق مفرقعات الكونفيتي. تنظيف الكونفيتي على مسؤوليتك.",
+  footer_code:"يمكن تعديل الكود واستخدامه كأساس لنسختك. ليس خدمة رسمية.",
+  avatar_cat:"قطة MFC",avatar_grandma:"الجدة مع الشبكة",avatar_penguin:"البطريق العدمي",
+  avatar_auntie:"العمة من دردشة العمارة",avatar_none:"بدون صورة — يكفي",
+  cat_mortgage:"حامل رهن عقاري مخضرم",cat_vacation:"عاد للتو من العطلة",cat_olivier:"أكل الكثير من سلطة أوليفييه",
+  cat_sleepy:"لم ينم كفاية",cat_gestalt:"أريد إغلاق الغشتالت",cat_passerby:"كنت ماراً فقط",
+  reason_caviar:"أسعار الكافيار للعام الجديد",reason_chat:"إشعارات كثيرة في دردشة العمارة",
+  reason_internet:"انقطع الإنترنت المحمول",
+  reason_gestalt:"أريد إغلاق الغشتالت",reason_responsibility:"أحتاج التخلي عن المسؤولية ليوم واحد على الأقل",
+  reason_custom:"سبب مخصص",city_moscow:"موسكو",city_spb:"سانت بطرسبرغ",
+  city_nsk:"نوفوسيبيرسك",city_ekb:"يكاترينبورغ",city_none:"لن أخبر",
+  branch_mfc404:"MFC #404 — «النافذة في الغداء»",branch_tree:"نقطة بجانب الشجرة الرئيسية",
+  branch_porch:"المدخل الثاني (بجانب الجرس)",branch_online:"عبر الإنترنت — للفرجة فقط",
+  slot_night:"1 يناير، 00:00–06:00",slot_morning:"1 يناير، 06:00–12:00",
+  slot_day:"1 يناير، 12:00–18:00",slot_evening:"1 يناير، 18:00–23:59",
+  slot_jan6:"6 يناير (بعد العطلات)"
+},
+bn:{
+  title:"Gosrasstrel — ব্যঙ্গাত্মক নিবন্ধন (মিম)",
+  brand_a:"Gos",brand_b:"rasstrel",nav_queue:"সারি",nav_record:"নিবন্ধন",nav_checklist:"তালিকা",nav_news:"সংবাদ",nav_faq:"প্রশ্নোত্তর",
+  badge_satire:"এটি ব্যঙ্গ",hero_h1_a:"নিবন্ধন",hero_h1_b:"১ জানুয়ারি",
+  hero_lead:"ইলেকট্রনিক সারির ব্যঙ্গাত্মক প্যারোডি। কেউ কাউকে গুলি করে না: ১ জানুয়ারি নিবন্ধিতরা নববর্ষের কনফেটি পপার পান। কনফেটি পরিষ্কার করা আপনার দায়িত্ব।",
+  btn_record:"সারিতে যোগ দিন",btn_board:"বোর্ড দেখুন",btn_confetti:"🎉 পপার",side_title:"সংক্ষিপ্ত তথ্য",
+  ms_windows_label:"খোলা জানালা",ms_windows_value:"৪০টির মধ্যে ১টি",ms_wait_label:"গড় অপেক্ষা",ms_wait_value:"২ বছর ৭ মাস",
+  ms_ammo_label:"গোলাবারুদ",ms_ammo_value:"পয়েন্টে দেওয়া যায় না",ms_shoes_label:"জুতা কভার",ms_shoes_value:"নিজের আনুন",
+  ms_return_label:"ফিরে আসা",ms_return_value:"৬ জানুয়ারি",
+  queue_title:"সারি বোর্ড",q_in_queue:"সারিতে",q_windows_open:"খোলা জানালা",q_avg_wait:"গড় অপেক্ষা",
+  q_note:"অন্য জানালা: \"নেটওয়ার্ক নেই\", \"কুলডাউন সময়\", বা \"বিশেষজ্ঞ দুপুরের খাবারে\"।",
+  countdown_label:"কনফেটি পপার বিতরণ পর্যন্ত (১ জানুয়ারি):",countdown_done:"এখনই কনফেটি পপার চালাতে পারেন!",
+  countdown_fmt:"{d}দিন {h}ঘ {m}মি {s}সে",
+  record_title:"ইলেকট্রনিক নিবন্ধন",lbl_avatar:"ছবি / অবতার",lbl_category:"নাগরিক শ্রেণি",
+  lbl_reason:"আসার কারণ",lbl_city:"শহর",lbl_branch:"শাখা",lbl_slot:"সময়",lbl_custom_reason:"কাস্টম কারণ",
+  input_custom_placeholder:"যেমন: বিজ্ঞপ্তিতে ক্লান্ত",btn_submit:"নিবন্ধন করুন",
+  note_local:"ডেটা কোথাও পাঠানো হয় না এবং শুধুমাত্র আপনার ব্রাউজারে সংরক্ষিত হয়।",
+  ticket_title:"ইলেকট্রনিক টিকিট",t_number:"টিকিট নম্বর",t_window:"সেবা জানালা",t_branch:"শাখা",t_slot:"তারিখ ও সময়",
+  t_avatar:"অবতার",t_category:"শ্রেণি",t_reason:"কারণ",
+  t_city:"শহর",t_service:"সেবা",t_service_value:"কনফেটি পপার",t_status:"অবস্থা: গৃহীত। এটি ব্যঙ্গ।",
+  btn_copy_ticket:"নম্বর কপি করুন",btn_copied:"কপি হয়েছে!",btn_print_ticket:"প্রিন্ট",
+  checklist_title:"সাথে কী নেবেন",btn_reset_checklist:"রিসেট করুন",
+  chk_passport:"পাসপোর্ট (MFC-এর বিড়ালকে দেখাতে)",chk_shoes:"জুতা কভার (নিজের আনুন)",
+  chk_mortgage:"মর্টগেজ বিবরণী (সতর্কতার জন্য)",chk_popper:"কনফেটি পপার",
+  chk_broom:"কনফেটি পরিষ্কারের ঝাড়ু",chk_powerbank:"পাওয়ার ব্যাংক (মোবাইল ইন্টারনেট বন্ধ থাকলে)",
+  news_title:"পোর্টাল সংবাদ",
+  news1_title:"সারি ১৪.৭ কোটিতে পৌঁছেছে",news1_text:"জনসংখ্যার চেয়েও বেশি। বিশেষজ্ঞরা স্পষ্ট করেন: কিছু নিবন্ধিত MFC-এর বিড়াল।",
+  news2_title:"দ্বিতীয় জানালা খোলা হয়েছে",news2_text:"কিন্তু তা সঙ্গে সঙ্গে দুপুরের খাবারে চলে গেছে। ছুটির পরে ফিরবে।",
+  news3_title:"গোলাবারুদ পয়েন্টে নয়",news3_text:"কিন্তু কনফেটি সারি ছাড়াই দেওয়া হয়। কখনও কখনও।",
+  news4_title:"মর্টগেজের কী হবে?",news4_text:"ব্যাংকগুলো জানিয়েছে: কনফেটি পপার মাসিক কিস্তি মওকুফ করে না।",
+  news5_title:"৬ জানুয়ারি আবার চালু",news5_text:"সবাই মজা করে বলেছে: 'চিন্তা নেই, ৬ তারিখে আমরা ফিরে আসব'।",
+  news6_title:"আত্ম-ব্যঙ্গ প্রশংসিত",news6_text:"আনুষ্ঠানিক মন্তব্য: রসিকতা পুরোপুরি বোঝা যায়নি, তবে আত্ম-ব্যঙ্গের প্রশংসা করা হয়েছে।",
+  faq_title:"প্রশ্ন ও উত্তর",
+  faq1_q:"এটি কি সত্যি?",faq1_a:"না। এটি একটি ব্যঙ্গাত্মক মিম। কেউ কাউকে গুলি করে না।",
+  faq2_q:"জুতা কভার দরকার?",faq2_a:"হ্যাঁ, নিজের আনুন। এটিই একমাত্র গুরুত্বপূর্ণ বিষয়।",
+  faq3_q:"পয়েন্টে গোলাবারুদ কেনা যায়?",faq3_a:"না। পয়েন্ট কনফেটি ও নববর্ষের সাজে খরচ করা যায়।",
+  faq4_q:"আমার ডেটা কোথায় যায়?",faq4_a:"কোথাও না। এই সংস্করণে সবকিছু আপনার ব্রাউজারে তৈরি হয়, কোনো ব্যাকএন্ড নেই।",
+  faq5_q:"মর্টগেজের কী হবে?",faq5_a:"টাকা দিতেই হবে। টিকিটটা স্মৃতি হিসেবে রাখতে পারেন।",
+  faq6_q:"পাসপোর্ট লাগবে কি?",faq6_a:"শুধু MFC-এর বিড়ালকে দেখিয়ে একটি মিউ পাওয়ার জন্য।",
+  fineprint_label:"ছোট মুদ্রণ।",
+  fineprint_text:"এটি ব্যঙ্গাত্মক প্যারোডি। এখানে \"গুলি\" নববর্ষের পপারের রূপক। কোনো প্রকৃত গুলিবর্ষণ, সহিংসতার সারি বা ডেটা সংগ্রহ নেই। ১ জানুয়ারি নিবন্ধিতরা \"কনফেটি পপার চালাতে পারেন\"। কনফেটি পরিষ্কার করা আপনার দায়িত্ব।",
+  footer_code:"কোড পরিবর্তন করে নিজের সংস্করণের ভিত্তি হিসেবে ব্যবহার করা যায়। অফিসিয়াল সেবা নয়।",
+  avatar_cat:"MFC-এর বিড়াল",avatar_grandma:"জালি ব্যাগের দাদী",avatar_penguin:"নিহিলিস্ট পেঙ্গুইন",
+  avatar_auntie:"বিল্ডিং চ্যাটের আন্টি",avatar_none:"ছবি ছাড়া — চলবে",
+  cat_mortgage:"অভিজ্ঞ বন্ধকীধারী",cat_vacation:"সদ্য ছুটি থেকে ফিরেছে",cat_olivier:"অনেক অলিভিয়ে সালাদ খেয়েছে",
+  cat_sleepy:"ঘুম হয়নি",cat_gestalt:"গেস্টাল্ট বন্ধ করতে চাই",cat_passerby:"শুধু পাশ দিয়ে যাচ্ছিলাম",
+  reason_caviar:"নববর্ষে ক্যাভিয়ারের দাম",reason_chat:"বিল্ডিং চ্যাটে অনেক বিজ্ঞপ্তি",
+  reason_internet:"মোবাইল ইন্টারনেট বন্ধ ছিল",
+  reason_gestalt:"গেস্টাল্ট বন্ধ করতে চাই",reason_responsibility:"অন্তত একদিন দায়িত্ব ছাড়তে চাই",
+  reason_custom:"কাস্টম কারণ",city_moscow:"মস্কো",city_spb:"সেন্ট পিটার্সবার্গ",
+  city_nsk:"নভোসিবিরস্ক",city_ekb:"ইয়েকাতেরিনবুর্গ",city_none:"বলব না",
+  branch_mfc404:"MFC #404 — \"জানালা লাঞ্চে\"",branch_tree:"মূল গাছের পাশে বুথ",
+  branch_porch:"দ্বিতীয় প্রবেশদ্বার",branch_online:"অনলাইন — শুধু দেখার জন্য",
+  slot_night:"১ জানুয়ারি, 00:00–06:00",slot_morning:"১ জানুয়ারি, 06:00–12:00",
+  slot_day:"১ জানুয়ারি, 12:00–18:00",slot_evening:"১ জানুয়ারি, 18:00–23:59",
+  slot_jan6:"৬ জানুয়ারি (ছুটির পরে)"
+},
+pt:{
+  title:"Gosrasstrel — inscrição satírica (meme)",
+  brand_a:"Gos",brand_b:"rasstrel",nav_queue:"Fila",nav_record:"Inscrição",nav_checklist:"Checklist",nav_news:"Notícias",nav_faq:"Perguntas",
+  badge_satire:"Isto é sátira",hero_h1_a:"Inscrição para",hero_h1_b:"1º de janeiro",
+  hero_lead:"Uma paródia satírica de uma fila eletrônica. Ninguém atira em ninguém: em 1º de janeiro, os inscritos recebem um lançador de confete de Ano Novo. Limpar o confete é por sua conta.",
+  btn_record:"Entrar na fila",btn_board:"Ver o painel",btn_confetti:"🎉 Confete",side_title:"Resumo",
+  ms_windows_label:"Janelas abertas",ms_windows_value:"1 de 40",ms_wait_label:"Espera média",ms_wait_value:"2 anos 7 meses",
+  ms_ammo_label:"Munição",ms_ammo_value:"não paga com pontos",ms_shoes_label:"Protetores de sapato",ms_shoes_value:"traga os seus",
+  ms_return_label:"Retorno",ms_return_value:"6 de janeiro",
+  queue_title:"Painel da fila",q_in_queue:"Na fila",q_windows_open:"Janelas abertas",q_avg_wait:"Espera média",
+  q_note:"Outras janelas: \"sem rede\", \"período de resfriamento\" ou \"especialista no almoço\".",
+  countdown_label:"Até os lançadores de confete (1º jan.):",countdown_done:"Já pode disparar seu lançador de confete!",
+  countdown_fmt:"{d}d {h}h {m}m {s}s",
+  record_title:"Inscrição eletrônica",lbl_avatar:"Foto / avatar",lbl_category:"Categoria de cidadão",
+  lbl_reason:"Motivo da visita",lbl_city:"Cidade",lbl_branch:"Unidade",lbl_slot:"Horário",lbl_custom_reason:"Motivo personalizado",
+  input_custom_placeholder:"ex.: cansado de notificações",btn_submit:"Inscrever-se",
+  note_local:"Os dados não são enviados a lugar nenhum e ficam salvos apenas no seu navegador.",
+  ticket_title:"Bilhete eletrônico",t_number:"Número do bilhete",t_window:"Janela de atendimento",t_branch:"Unidade",t_slot:"Data e hora",
+  t_avatar:"Avatar",t_category:"Categoria",t_reason:"Motivo",
+  t_city:"Cidade",t_service:"Serviço",t_service_value:"Lançador de confete",t_status:"Status: aceito. Isto é sátira.",
+  btn_copy_ticket:"Copiar número",btn_copied:"Copiado!",btn_print_ticket:"Imprimir",
+  checklist_title:"O que levar",btn_reset_checklist:"Limpar marcações",
+  chk_passport:"Passaporte (para mostrar ao gato do MFC)",chk_shoes:"Protetores de sapato (os seus)",
+  chk_mortgage:"Extrato da hipoteca (por garantia)",chk_popper:"Lançador de confete",
+  chk_broom:"Vassoura e pá para o confete",chk_powerbank:"Power bank (se a internet móvel cair)",
+  news_title:"Notícias do portal",
+  news1_title:"A fila chega a 147 milhões",news1_text:"Mais que a população. Especialistas esclarecem: alguns inscritos são gatos do MFC.",
+  news2_title:"A segunda janela abriu",news2_text:"Mas foi almoçar imediatamente. Voltará depois das festas.",
+  news3_title:"Munição não se paga com pontos",news3_text:"Mas o confete é distribuído sem fila. Às vezes.",
+  news4_title:"E a hipoteca?",news4_text:"Os bancos esclareceram: o lançador de confete não perdoa a parcela mensal.",
+  news5_title:"Tudo volta em 6 de janeiro",news5_text:"Já combinaram na internet: «Não se preocupem, ressuscitamos dia 6».",
+  news6_title:"Autoironia aprovada",news6_text:"Comentário oficial: não entenderam bem a piada, mas elogiaram a autoironia.",
+  faq_title:"Perguntas e respostas",
+  faq1_q:"Isso é real?",faq1_a:"Não. É um meme satírico. Ninguém atira em ninguém.",
+  faq2_q:"Preciso de protetores de sapato?",faq2_a:"Sim, traga os seus. É a única coisa a levar a sério.",
+  faq3_q:"Posso pagar a munição com pontos?",faq3_a:"Não. Os pontos podem ser gastos em confete e enfeites de Ano Novo.",
+  faq4_q:"Para onde vão meus dados?",faq4_a:"Para lugar nenhum. Nesta versão tudo é gerado no seu navegador, sem backend.",
+  faq5_q:"O que acontece com a hipoteca?",faq5_a:"Vai ter que pagar do mesmo jeito. Guarde o bilhete de lembrança.",
+  faq6_q:"Preciso levar passaporte?",faq6_a:"Só para mostrar ao gato do MFC e ganhar um miau de aprovação.",
+  fineprint_label:"Letras miúdas.",
+  fineprint_text:"Esta é uma paródia satírica. \"Atirar\" aqui é uma metáfora de um lançador de Ano Novo. Não há tiros reais, filas para violência nem coleta de dados. Em 1º de janeiro os inscritos \"podem\" disparar um lançador de confete. Limpar o confete é por sua conta.",
+  footer_code:"O código pode ser modificado e usado como base para sua própria versão. Não é um serviço oficial.",
+  avatar_cat:"Gato do MFC",avatar_grandma:"Vovó com sacola de rede",avatar_penguin:"Pinguim niilista",
+  avatar_auntie:"Tia do chat do prédio",avatar_none:"Sem foto — tá bom",
+  cat_mortgage:"Hipotecado experiente",cat_vacation:"Acabou de voltar das férias",cat_olivier:"Comeu salada Olivier demais",
+  cat_sleepy:"Não dormiu o suficiente",cat_gestalt:"Quero fechar a gestalt",cat_passerby:"Só passando por aqui",
+  reason_caviar:"Preços do caviar para o Ano Novo",reason_chat:"Muitas notificações no chat do prédio",
+  reason_internet:"A internet móvel caiu",
+  reason_gestalt:"Quero fechar a gestalt",reason_responsibility:"Preciso largar a responsabilidade por pelo menos um dia",
+  reason_custom:"Motivo personalizado",city_moscow:"Moscou",city_spb:"São Petersburgo",
+  city_nsk:"Novosibirsk",city_ekb:"Ecaterimburgo",city_none:"Não digo",
+  branch_mfc404:"MFC #404 — «Janela no almoço»",branch_tree:"Quiosque perto da árvore principal",
+  branch_porch:"Portaria 2 (perto do interfone)",branch_online:"Online — só olhando",
+  slot_night:"1º de jan., 00:00–06:00",slot_morning:"1º de jan., 06:00–12:00",
+  slot_day:"1º de jan., 12:00–18:00",slot_evening:"1º de jan., 18:00–23:59",
+  slot_jan6:"6 de janeiro (pós-feriado)"
+},
+ur:{
+  title:"Gosrasstrel — طنزی اندراج (میم)",
+  brand_a:"Gos",brand_b:"rasstrel",nav_queue:"قطار",nav_record:"اندراج",nav_checklist:"چیک لسٹ",nav_news:"خبریں",nav_faq:"سوالات",
+  badge_satire:"یہ طنز ہے",hero_h1_a:"اندراج برائے",hero_h1_b:"1 جنوری",
+  hero_lead:"الیکٹرانک قطار کی طنزیہ پیروڈی۔ کوئی کسی کو گولی نہیں مارتا: 1 جنوری کو اندراج شدہ افراد کو نئے سال کا کنفیٹی پاپر ملتا ہے۔ کنفیٹی کی صفائی آپ کی ذمہ داری ہے۔",
+  btn_record:"قطار میں شامل ہوں",btn_board:"بورڈ دیکھیں",btn_confetti:"🎉 پاپر",side_title:"مختصر معلومات",
+  ms_windows_label:"کھلی کھڑکیاں",ms_windows_value:"40 میں سے 1",ms_wait_label:"اوسط انتظار",ms_wait_value:"2 سال 7 ماہ",
+  ms_ammo_label:"گولہ بارود",ms_ammo_value:"پوائنٹس سے ادا نہیں",ms_shoes_label:"جوتے کے کور",ms_shoes_value:"اپنے لائیں",
+  ms_return_label:"واپسی",ms_return_value:"6 جنوری",
+  queue_title:"قطار بورڈ",q_in_queue:"قطار میں",q_windows_open:"کھلی کھڑکیاں",q_avg_wait:"اوسط انتظار",
+  q_note:"دیگر کھڑکیاں: \"نیٹ ورک نہیں\"، \"کولڈاؤن مدت\"، یا \"ماہر دوپہر کے کھانے پر\"۔",
+  countdown_label:"کنفیٹی پاپر کی تقسیم تک (1 جنوری):",countdown_done:"اب آپ کنفیٹی پاپر چلا سکتے ہیں!",
+  countdown_fmt:"{d}د {h}گھ {m}م {s}س",
+  record_title:"الیکٹرانک اندراج",lbl_avatar:"تصویر / اوتار",lbl_category:"شہری کی قسم",
+  lbl_reason:"آنے کی وجہ",lbl_city:"شہر",lbl_branch:"برانچ",lbl_slot:"وقت",lbl_custom_reason:"حسب ضرورت وجہ",
+  input_custom_placeholder:"مثلاً: اطلاعات سے تھک گیا",btn_submit:"اندراج کریں",
+  note_local:"ڈیٹا کہیں نہیں بھیجا جاتا اور صرف آپ کے براؤزر میں محفوظ ہوتا ہے۔",
+  ticket_title:"الیکٹرانک ٹکٹ",t_number:"ٹکٹ نمبر",t_window:"سروس کھڑکی",t_branch:"برانچ",t_slot:"تاریخ اور وقت",
+  t_avatar:"اوتار",t_category:"قسم",t_reason:"وجہ",
+  t_city:"شہر",t_service:"سروس",t_service_value:"کنفیٹی پاپر",t_status:"حالت: قبول۔ یہ طنز ہے۔",
+  btn_copy_ticket:"نمبر کاپی کریں",btn_copied:"کاپی ہو گیا!",btn_print_ticket:"پرنٹ",
+  checklist_title:"ساتھ کیا لائیں",btn_reset_checklist:"ری سیٹ کریں",
+  chk_passport:"پاسپورٹ (MFC کی بلی کو دکھانے کے لیے)",chk_shoes:"جوتے کے کور (اپنے لائیں)",
+  chk_mortgage:"رہن کا کاغذ (احتیاطاً)",chk_popper:"کنفیٹی پاپر",
+  chk_broom:"کنفیٹی صاف کرنے کی جھاڑو",chk_powerbank:"پاور بینک (اگر موبائل انٹرنیٹ بند ہو)",
+  news_title:"پورٹل خبریں",
+  news1_title:"قطار 14.7 کروڑ تک پہنچ گئی",news1_text:"آبادی سے بھی زیادہ۔ ماہرین واضح کرتے ہیں: کچھ اندراج شدہ MFC کی بلیاں ہیں۔",
+  news2_title:"دوسری کھڑکی کھل گئی",news2_text:"لیکن وہ فوراً دوپہر کے کھانے پر چلی گئی۔ چھٹیوں کے بعد واپس آئے گی۔",
+  news3_title:"گولہ بارود پوائنٹس سے نہیں",news3_text:"لیکن کنفیٹی بغیر قطار ملتی ہے۔ کبھی کبھی۔",
+  news4_title:"رہن کا کیا ہوگا؟",news4_text:"بینکوں نے واضح کیا: کنفیٹی پاپر سے ماہانہ قسط معاف نہیں ہوتی۔",
+  news5_title:"6 جنوری کو واپسی",news5_text:"لوگ پہلے ہی مذاق کر رہے ہیں: \"فکر نہ کریں، ہم 6 کو واپس آ جائیں گے\"۔",
+  news6_title:"خود طنزی کی تعریف",news6_text:"سرکاری تبصرہ: مذاق مکمل سمجھ نہیں آیا مگر خود طنزی کو سراہا گیا۔",
+  faq_title:"سوالات و جوابات",
+  faq1_q:"کیا یہ حقیقت ہے؟",faq1_a:"نہیں۔ یہ ایک طنزیہ میم ہے۔ کوئی کسی کو گولی نہیں مارتا۔",
+  faq2_q:"کیا جوتے کے کور چاہیے؟",faq2_a:"ہاں، اپنے لائیں۔ یہی واحد سنجیدہ بات ہے۔",
+  faq3_q:"کیا پوائنٹس سے گولہ بارود خرید سکتے ہیں؟",faq3_a:"نہیں۔ پوائنٹس کنفیٹی اور نئے سال کی سجاوٹ پر خرچ کیے جا سکتے ہیں۔",
+  faq4_q:"میرا ڈیٹا کہاں جاتا ہے؟",faq4_a:"کہیں نہیں۔ اس ورژن میں سب کچھ آپ کے براؤزر میں بنتا ہے، کوئی بیک اینڈ نہیں۔",
+  faq5_q:"رہن کا کیا ہوگا؟",faq5_a:"ادائیگی پھر بھی کرنی ہوگی۔ ٹکٹ یادگار کے طور پر رکھ سکتے ہیں۔",
+  faq6_q:"کیا پاسپورٹ لانا ہوگا؟",faq6_a:"صرف MFC کی بلی کو دکھا کر ایک میاؤں لینے کے لیے۔",
+  fineprint_label:"چھوٹا پرنٹ۔",
+  fineprint_text:"یہ طنزیہ پیروڈی ہے۔ یہاں \"فائرنگ\" نئے سال کے پاپر کا استعارہ ہے۔ کوئی حقیقی فائرنگ، تشدد کی قطار یا ڈیٹا جمع کرنا نہیں۔ 1 جنوری کو اندراج شدہ افراد \"کنفیٹی پاپر چلا سکتے ہیں\"۔ کنفیٹی کی صفائی آپ کی ذمہ داری ہے۔",
+  footer_code:"کوڈ میں ترمیم کر کے اپنے ورژن کی بنیاد کے طور پر استعمال کیا جا سکتا ہے۔ سرکاری سروس نہیں۔",
+  avatar_cat:"MFC کی بلی",avatar_grandma:"جالی تھیلی والی دادی",avatar_penguin:"عَدَم پرست پینگوئن",
+  avatar_auntie:"بلڈنگ چیٹ کی آنٹی",avatar_none:"بغیر تصویر — چل جائے گا",
+  cat_mortgage:"تجربہ کار رہن دار",cat_vacation:"ابھی چھٹی سے لوٹا",cat_olivier:"بہت زیادہ اولیویہ سلاد کھایا",
+  cat_sleepy:"نیند پوری نہیں ہوئی",cat_gestalt:"گسٹالٹ بند کرنا چاہتا ہوں",cat_passerby:"بس گزر رہا تھا",
+  reason_caviar:"نئے سال پر کیویار کی قیمتیں",reason_chat:"بلڈنگ چیٹ میں بہت سی اطلاعات",
+  reason_internet:"موبائل انٹرنیٹ بند تھا",
+  reason_gestalt:"گسٹالٹ بند کرنا چاہتا ہوں",reason_responsibility:"کم از کم ایک دن ذمہ داری سے آزادی چاہیے",
+  reason_custom:"حسب ضرورت وجہ",city_moscow:"ماسکو",city_spb:"سینٹ پیٹرزبرگ",
+  city_nsk:"نوووسیبرسک",city_ekb:"یکاترینبرگ",city_none:"نہیں بتاؤں گا",
+  branch_mfc404:"MFC #404 — «کھڑکی لنچ پر»",branch_tree:"مرکزی درخت کے پاس",
+  branch_porch:"دوسرا دروازہ",branch_online:"آن لائن — صرف دیکھنے کے لیے",
+  slot_night:"1 جنوری، 00:00–06:00",slot_morning:"1 جنوری، 06:00–12:00",
+  slot_day:"1 جنوری، 12:00–18:00",slot_evening:"1 جنوری، 18:00–23:59",
+  slot_jan6:"6 جنوری (چھٹیوں کے بعد)"
+}
+};
+
+const THEME_KEY = "gosrasstrel_theme";
+const LANG_KEY = "gosrasstrel_lang";
+const CHECKLIST_KEY = "gosrasstrel_checklist";
+const STORAGE_KEY = "gosrasstrel_queue_count";
+const DEFAULT_COUNT = 147000000;
+
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(theme) {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  try { localStorage.setItem(THEME_KEY, theme); } catch {}
+}
+let theme = "light";
+try { theme = localStorage.getItem(THEME_KEY) || "light"; } catch {}
+applyTheme(theme);
+themeToggle.addEventListener("click", () => {
+  theme = document.documentElement.classList.contains("dark") ? "light" : "dark";
+  applyTheme(theme);
+});
+
+const langSelect = document.getElementById("langSelect");
+let currentLang = "ru";
+try { currentLang = localStorage.getItem(LANG_KEY) || "ru"; } catch {}
+if (!I18N[currentLang]) currentLang = "ru";
+langSelect.value = currentLang;
+
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ru[key] || key;
+}
+
+function fillOptions() {
+  Object.keys(OPTION_GROUPS).forEach(group => {
+    const sel = document.querySelector(`select[data-options="${group}"]`);
+    if (!sel) return;
+    const current = sel.value;
+    sel.innerHTML = "";
+    OPTION_GROUPS[group].forEach(key => {
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = t(key);
+      sel.appendChild(opt);
+    });
+    if (current && [...sel.options].some(o => o.value === current)) sel.value = current;
+  });
+}
+
+function readChecklist() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}");
+    return raw && typeof raw === "object" ? raw : {};
+  } catch { return {}; }
+}
+function saveChecklist(state) {
+  try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(state)); } catch {}
+}
+function renderChecklist() {
+  const wrap = document.getElementById("checklistItems");
+  const state = readChecklist();
+  wrap.innerHTML = "";
+  let doneCount = 0;
+  CHECKLIST_KEYS.forEach(key => {
+    const checked = Boolean(state[key]);
+    if (checked) doneCount++;
+    const label = document.createElement("label");
+    label.className = "check-item" + (checked ? " done" : "");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = checked;
+    cb.addEventListener("change", () => {
+      const next = readChecklist();
+      next[key] = cb.checked;
+      saveChecklist(next);
+      renderChecklist();
+    });
+    const span = document.createElement("span");
+    span.textContent = t(key);
+    label.appendChild(cb);
+    label.appendChild(span);
+    wrap.appendChild(label);
+  });
+  document.getElementById("checklistProgress").textContent = `${doneCount} / ${CHECKLIST_KEYS.length}`;
+}
+
+document.getElementById("resetChecklistBtn").addEventListener("click", () => {
+  saveChecklist({});
+  renderChecklist();
+});
+
+function updateCountdown() {
+  const el = document.getElementById("countdownValue");
+  const now = new Date();
+  const targetYear = now.getMonth() === 0 && now.getDate() === 1 ? now.getFullYear() : now.getFullYear() + 1;
+  if (now.getMonth() === 0 && now.getDate() === 1) {
+    el.textContent = t("countdown_done");
+    return;
+  }
+  const target = new Date(targetYear, 0, 1, 0, 0, 0);
+  const diff = Math.max(0, Math.floor((target - now) / 1000));
+  const d = Math.floor(diff / 86400);
+  const h = Math.floor((diff % 86400) / 3600);
+  const m = Math.floor((diff % 3600) / 60);
+  const s = diff % 60;
+  el.textContent = t("countdown_fmt")
+    .replace("{d}", d)
+    .replace("{h}", String(h).padStart(2, "0"))
+    .replace("{m}", String(m).padStart(2, "0"))
+    .replace("{s}", String(s).padStart(2, "0"));
+}
+
+const queueCount = document.getElementById("queueCount");
+function readCount() {
+  try {
+    const n = Number(localStorage.getItem(STORAGE_KEY));
+    return Number.isFinite(n) && n > 0 ? n : DEFAULT_COUNT;
+  } catch { return DEFAULT_COUNT; }
+}
+function saveCount(n) { try { localStorage.setItem(STORAGE_KEY, String(n)); } catch {} }
+function formatNumber(n) {
+  const loc = LOCALES[currentLang] || "ru-RU";
+  return new Intl.NumberFormat(loc).format(n);
+}
+function updateQueueDisplay() {
+  queueCount.textContent = formatNumber(readCount());
+}
+
+const form = document.getElementById("recordForm");
+const ticket = document.getElementById("ticket");
+const customReasonInput = document.getElementById("customReason");
+const reasonSelect = document.getElementById("reason");
+let lastTicket = null;
+
+function makeTicketNumber() {
+  const year = new Date().getFullYear();
+  const r = Math.floor(100000 + Math.random() * 900000);
+  return `GR-${year}-${r}`;
+}
+function makeWindow() {
+  return `${Math.floor(1 + Math.random() * 40)}`;
+}
+
+function renderTicket() {
+  if (!lastTicket) return;
+  const reason = lastTicket.reasonKey === "reason_custom" && lastTicket.customReason
+    ? lastTicket.customReason
+    : t(lastTicket.reasonKey);
+  document.getElementById("ticketNumber").textContent = lastTicket.number;
+  document.getElementById("ticketWindow").textContent = lastTicket.window;
+  document.getElementById("ticketBranch").textContent = t(lastTicket.branchKey);
+  document.getElementById("ticketSlot").textContent = t(lastTicket.slotKey);
+  document.getElementById("ticketAvatar").textContent = t(lastTicket.avatarKey);
+  document.getElementById("ticketCategory").textContent = t(lastTicket.categoryKey);
+  document.getElementById("ticketReason").textContent = reason;
+  document.getElementById("ticketCity").textContent = t(lastTicket.cityKey);
+}
+
+customReasonInput.addEventListener("input", () => {
+  if (customReasonInput.value.trim()) reasonSelect.value = "reason_custom";
+});
+
+const confettiCanvas = document.getElementById("confettiCanvas");
+const ctx = confettiCanvas.getContext("2d");
+let particles = [];
+let animId = null;
+
+function resizeCanvas() {
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function launchConfetti() {
+  const colors = ["#0A84FF", "#FF3B30", "#34C759", "#FEBC2E", "#AF52DE", "#FF9500"];
+  const count = 90;
+  for (let i = 0; i < count; i++) {
+    const fromLeft = i % 2 === 0;
+    particles.push({
+      x: fromLeft ? 0 : confettiCanvas.width,
+      y: confettiCanvas.height * (0.25 + Math.random() * 0.35),
+      vx: (fromLeft ? 1 : -1) * (4 + Math.random() * 8),
+      vy: -(6 + Math.random() * 8),
+      size: 5 + Math.random() * 6,
+      color: colors[i % colors.length],
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.25,
+      life: 1
+    });
+  }
+  if (!animId) stepConfetti();
+}
+
+function stepConfetti() {
+  ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  particles = particles.filter(p => p.life > 0 && p.y < confettiCanvas.height + 24);
+  for (const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.22;
+    p.rot += p.vrot;
+    p.life -= 0.009;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.6);
+    ctx.restore();
+  }
+  if (particles.length > 0) {
+    animId = requestAnimationFrame(stepConfetti);
+  } else {
+    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    animId = null;
+  }
+}
+
+document.getElementById("heroConfettiBtn").addEventListener("click", launchConfetti);
+document.getElementById("ticketConfettiBtn").addEventListener("click", launchConfetti);
+
+const copyTicketBtn = document.getElementById("copyTicketBtn");
+copyTicketBtn.addEventListener("click", async () => {
+  if (!lastTicket) return;
+  try {
+    await navigator.clipboard.writeText(lastTicket.number);
+    copyTicketBtn.textContent = t("btn_copied");
+    setTimeout(() => { copyTicketBtn.textContent = t("btn_copy_ticket"); }, 1400);
+  } catch {}
+});
+document.getElementById("printTicketBtn").addEventListener("click", () => window.print());
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const n = readCount() + 1;
+  saveCount(n);
+  updateQueueDisplay();
+
+  lastTicket = {
+    number: makeTicketNumber(),
+    window: makeWindow(),
+    branchKey: document.getElementById("branch").value,
+    slotKey: document.getElementById("slot").value,
+    avatarKey: document.getElementById("avatar").value,
+    categoryKey: document.getElementById("category").value,
+    reasonKey: reasonSelect.value,
+    customReason: customReasonInput.value.trim(),
+    cityKey: document.getElementById("city").value
+  };
+
+  renderTicket();
+  ticket.hidden = false;
+  launchConfetti();
+  ticket.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+function applyLang(lang) {
+  currentLang = lang;
+  const dict = I18N[lang] || I18N.ru;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";
+  document.title = dict.title || I18N.ru.title;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] != null) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (dict[key] != null) el.setAttribute("placeholder", dict[key]);
+  });
+
+  fillOptions();
+  renderChecklist();
+  updateQueueDisplay();
+  updateCountdown();
+  if (typeof renderTicket === "function") renderTicket();
+  try { localStorage.setItem(LANG_KEY, lang); } catch {}
+}
+
+langSelect.addEventListener("change", e => applyLang(e.target.value));
+
+applyLang(currentLang);
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
